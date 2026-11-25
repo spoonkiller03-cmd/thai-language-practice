@@ -29,7 +29,17 @@
     ["káo gɔ̂ɔ yʉʉn [chə̌əi-chə̌əi], mâi tam arai ləəi", "เขาก็ยืนเฉยๆ ไม่ทำอะไรเลย", "He just stood there and did nothing."],
     ["tammai gin yə́ [kanàat níi]?", "ทำไมกินเยอะขนาดนี้", "Why are you eating this much?"],
     ["mâi kəəi hěn rót dtìt kanàat [níi]", "ไม่เคยเห็นรถติดขนาดนี้", "I've never seen traffic this bad."],
-    ["[pèt] kanàat níi gin dâai lə̌ə?", "เผ็ดขนาดนี้กินได้เหรอ", "You can eat it this spicy?"]
+    ["[pèt] kanàat níi gin dâai lə̌ə?", "เผ็ดขนาดนี้กินได้เหรอ", "You can eat it this spicy?"],
+    ["kɔnsə̀ət mʉ̂awaan [sanùk] jà dtaai", "คอนเสิร์ตเมื่อวานสนุกจะตาย", "Yesterday's concert was insanely fun."],
+    ["aahǎan ráan níi [arɔ̀i] jà dtaai", "อาหารร้านนี้อร่อยจะตาย", "The food here is ridiculously good."],
+    ["rót dtìt kanàat níi, mʉ̂arài jà [tʉ̌ng]?", "รถติดขนาดนี้ เมื่อไหร่จะถึง", "With traffic this bad, when will we get there?"],
+    ["tammai kun [rɔ́ɔng hâi] kanàat nán?", "ทำไมคุณร้องไห้ขนาดนั้น", "Why are you crying that much?"],
+    ["yàa [nɔɔn] chə̌əi-chə̌əi, maa tam gaanbâan", "อย่านอนเฉยๆ มาทำการบ้าน", "Don't just lie there, come and do your homework."],
+    ["káo mâi [pûut] arai, nâng chə̌əi-chə̌əi", "เขาไม่พูดอะไร นั่งเฉยๆ", "He didn't say anything, he just sat there."],
+    ["chán gamlang [tam ngaan], mâi hěn lə̌ə?", "ฉันกำลังทำงาน ไม่เห็นเหรอ", "I'm working, can't you see?"],
+    ["mâi kəəi [nǎao] kanàat níi", "ไม่เคยหนาวขนาดนี้", "I've never been this cold."],
+    ["gaanbâan [yə́] kanàat nán, tam mâi sèt nɛ̂ɛ-nɛ̂ɛ", "การบ้านเยอะขนาดนั้น ทำไม่เสร็จแน่ๆ", "With that much homework, I definitely won't finish."],
+    ["rian paasǎa tai [yâak] jà dtaai", "เรียนภาษาไทยยากจะตาย", "Learning Thai is insanely hard."]
   ],
   "qa": [
     {"ctx": "🎟️ The concert was cheap and amazing. Tell a friend, casually.", "q": "kɔnsə̀ət bpen yangngai?", "a": "kúmkâa jà dtaai"},

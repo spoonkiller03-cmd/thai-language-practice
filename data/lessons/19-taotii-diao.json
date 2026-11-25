@@ -37,7 +37,14 @@
     ["yàa nɔɔn dʉ̀k, [dǐao] gɔ̂ɔ dtʉ̀ʉn mâi tan", "อย่านอนดึก เดี๋ยวก็ตื่นไม่ทัน", "Don't stay up late, or you won't wake up in time."],
     ["rîip bpai, dǐao gɔ̂ɔ [sǎai]", "รีบไป เดี๋ยวก็สาย", "Hurry, or you'll be late."],
     ["ao [rôm] bpai dûai, dǐao fǒn gɔ̂ɔ dtòk", "เอาร่มไปด้วย เดี๋ยวฝนก็ตก", "Take an umbrella; it's going to rain."],
-    ["rɔɔ [dǐao] ná, chán gamlang jà bpai", "รอเดี๋ยวนะ ฉันกำลังจะไป", "Wait a moment, I'm about to go."]
+    ["rɔɔ [dǐao] ná, chán gamlang jà bpai", "รอเดี๋ยวนะ ฉันกำลังจะไป", "Wait a moment, I'm about to go."],
+    ["fʉ̀k [pûut] paasǎa tai tâotîi mii weelaa", "ฝึกพูดภาษาไทยเท่าที่มีเวลา", "Practise speaking Thai whenever you have time."],
+    ["gin pèt tâotîi gin [wǎi] ná", "กินเผ็ดเท่าที่กินไหวนะ", "Eat only as spicy as you can handle."],
+    ["tâotîi chán [rúu], káo mâi mii fɛɛn", "เท่าที่ฉันรู้ เขาไม่มีแฟน", "As far as I know, he's single."],
+    ["yàa gin náam kɛ̌ng yə́, dǐao gɔ̂ɔ [jèp kɔɔ]", "อย่ากินน้ำแข็งเยอะ เดี๋ยวก็เจ็บคอ", "Don't eat lots of ice or you'll get a sore throat."],
+    ["yàa lên gàp mǎa dtua nán, dǐao man gɔ̂ɔ [gàt]", "อย่าเล่นกับหมาตัวนั้น เดี๋ยวมันก็กัด", "Don't play with that dog, it'll bite."],
+    ["dʉ̀ʉm lâo yə́, dǐao gɔ̂ɔ [mao]", "ดื่มเหล้าเยอะ เดี๋ยวก็เมา", "Drink a lot and you'll get drunk."],
+    ["dǐao chán [glàp] maa ná", "เดี๋ยวฉันกลับมานะ", "I'll be right back."]
   ],
   "qa": [
     {"ctx": "🍰 Warn a friend who eats too many sweets.", "q": "", "a": "gin kanǒm yə́, dǐao gɔ̂ɔ bpen bao-wǎan"},

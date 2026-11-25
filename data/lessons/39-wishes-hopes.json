@@ -1,0 +1,58 @@
+{
+  "id": "wishes-hopes",
+  "title": "Wishes, hopes and fears: kɔ̌ɔ hâi, yàak hâi, wǎng wâa, glua wâa",
+  "source": "Journey 3 · board notes + homework + book p. 155",
+  "notes": [
+    "kɔ̌ɔ hâi + wish = may …, I wish you … (blessings, good wishes): kɔ̌ɔ hâi mii kwaam-sùk ná.",
+    "yàak hâi + someone + V = want someone to do something, or want something to happen: yàak hâi fǒn yùt dtòk.",
+    "dtɔ̂nggaan hâi + someone + V = same idea, more formal (rules, requirements): mɛ̂ɛ dtɔ̂nggaan hâi lûuk gwàat bâan.",
+    "wǎng wâa … jà = I hope that …. glua wâa … jà = I'm afraid that ….",
+    "pìt wǎng = disappointed: pìt wǎng gàp + person/thing (fɛɛn, kɔnsə̀ət, aahǎan), pìt wǎng rʉ̂ang/tîi + what happened (tîi sɔ̀ɔp dtòk). sǒmwǎng = got what you hoped for.",
+    "uai pɔɔn hâi + person = give someone your blessing (wan gə̀ət, wan bpii mài, wan sǒnggraan). chɛ̂ng = to curse (fɛɛn gào, kon mâi dii, kamooy)."
+  ],
+  "generators": [],
+  "vocab": [
+    ["kɔ̌ɔ hâi", "ขอให้", "may …, I wish (you) …"],
+    ["yàak hâi", "อยากให้", "want (someone) to …"],
+    ["dtɔ̂nggaan hâi", "ต้องการให้", "require / want (someone) to … (formal)"],
+    ["wǎng wâa", "หวังว่า", "to hope that"],
+    ["glua wâa", "กลัวว่า", "to be afraid that"],
+    ["pìt wǎng", "ผิดหวัง", "disappointed"],
+    ["sǒmwǎng", "สมหวัง", "to get what you hoped for"],
+    ["uai pɔɔn", "อวยพร", "to bless, give good wishes"],
+    ["chɛ̂ng", "แช่ง", "to curse"],
+    ["bprasòp kwaam-sǎmrèt", "ประสบความสำเร็จ", "to be successful"],
+    ["tùuk hǔai", "ถูกหวย", "to win the lottery"],
+    ["tɔɔng", "ทอง", "gold"],
+    ["sǒnggraan", "สงกรานต์", "Songkran (Thai New Year)"]
+  ],
+  "sentences": [
+    ["kɔ̌ɔ hâi [mii kwaam-sùk] ná", "ขอให้มีความสุขนะ", "Wishing you happiness."],
+    ["kɔ̌ɔ hâi bprasòp [kwaam-sǎmrèt]", "ขอให้ประสบความสำเร็จ", "Wishing you success."],
+    ["kɔ̌ɔ hâi túkkon sɔ̀ɔp [pàan]", "ขอให้ทุกคนสอบผ่าน", "I hope everyone passes the exam."],
+    ["kɔ̌ɔ hâi bpii nâa tùuk [hǔai]", "ขอให้ปีหน้าถูกหวย", "May you win the lottery next year."],
+    ["kɔ̌ɔ hâi krɔ̂ɔpkrua [sùkkapâap] kɛ̌ngrɛɛng", "ขอให้ครอบครัวสุขภาพแข็งแรง", "Wishing your family good health."],
+    ["yàak hâi mɛɛo [long] jàak kɔmpíudtə̂ə", "อยากให้แมวลงจากคอมพิวเตอร์", "I want the cat to get off the computer."],
+    ["yàak hâi fǒn [yùt] dtòk", "อยากให้ฝนหยุดตก", "I want the rain to stop."],
+    ["yàak hâi mɛ̂ɛ tam [aahǎan] hâi túkwan", "อยากให้แม่ทำอาหารให้ทุกวัน", "I want Mum to cook for me every day."],
+    ["yàak hâi fɛɛn [rɔɔ] gɔ̀ɔn", "อยากให้แฟนรอก่อน", "I want my partner to wait a bit."],
+    ["mɛ̂ɛ dtɔ̂nggaan hâi lûuk [gwàat] bâan", "แม่ต้องการให้ลูกกวาดบ้าน", "Mum wants her child to sweep the house."],
+    ["bɔɔrísàt dtɔ̂nggaan hâi panákngaan maa tam ngaan [dtrong] weelaa", "บริษัทต้องการให้พนักงานมาทำงานตรงเวลา", "The company requires staff to come to work on time."],
+    ["kruu wǎng wâa nákrian jà pûut tai [gèng] kʉ̂n", "ครูหวังว่านักเรียนจะพูดไทยเก่งขึ้น", "The teacher hopes the students will speak Thai better."],
+    ["wǎng wâa bpii nâa jà dâai bpai [yîipùn]", "หวังว่าปีหน้าจะได้ไปญี่ปุ่น", "I hope I get to go to Japan next year."],
+    ["wǎng wâa [tɔɔng] jà lót raakaa", "หวังว่าทองจะลดราคา", "I hope the price of gold goes down."],
+    ["chán glua wâa jà dtɔ̂ng yùu [kon diao] dtɔɔn gɛ̀ɛ", "ฉันกลัวว่าจะต้องอยู่คนเดียวตอนแก่", "I'm afraid I'll have to live alone when I'm old."],
+    ["glua wâa jà pûut tai mâi bpen [tammachâat]", "กลัวว่าจะพูดไทยไม่เป็นธรรมชาติ", "I'm afraid my Thai won't sound natural."],
+    ["glua wâa sɔ̀ɔp prûngníi jà [yâak]", "กลัวว่าสอบพรุ่งนี้จะยาก", "I'm afraid tomorrow's exam will be hard."],
+    ["chán [pìt wǎng] gàp kɔnsə̀ət mʉ̂awaan", "ฉันผิดหวังกับคอนเสิร์ตเมื่อวาน", "I was disappointed with yesterday's concert."],
+    ["káo pìt wǎng tîi sɔ̀ɔp [dtòk]", "เขาผิดหวังที่สอบตก", "She's disappointed that she failed the exam."],
+    ["pûu-yài uai pɔɔn hâi dèk-dèk nai wan [sǒnggraan]", "ผู้ใหญ่อวยพรให้เด็กๆในวันสงกรานต์", "Adults bless the children at Songkran."]
+  ],
+  "qa": [
+    {"ctx": "🎂 It's your friend's birthday. Wish them happiness.", "q": "", "a": "kɔ̌ɔ hâi mii kwaam-sùk mâak-mâak ná"},
+    {"ctx": "📝 Your classmates have an exam tomorrow. Wish them luck.", "q": "", "a": "kɔ̌ɔ hâi sɔ̀ɔp pàan ná"},
+    {"ctx": "🐈 The cat is lying on your laptop. Say what you want.", "q": "", "a": "yàak hâi mɛɛo long jàak kɔmpíudtə̂ə"},
+    {"ctx": "🔮 What do you hope for next year?", "q": "bpii nâa kun wǎng wâa arai?", "a": "(example) wǎng wâa bpii nâa jà pûut paasǎa tai gèng kʉ̂n"},
+    {"ctx": "😨 What are you afraid of about the future?", "q": "kun glua wâa arai?", "a": "(example) chán glua wâa jà lʉʉm paasǎa tai"}
+  ]
+}

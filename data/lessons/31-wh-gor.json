@@ -45,7 +45,13 @@
     ["chán fang pleeng níi yangngai gɔ̂ɔ fang [mâi] ɔ̀ɔk", "ฉันฟังเพลงนี้ยังไงก็ฟังไม่ออก", "However I listen to this song, I can't make out the words."],
     ["bpai [tîinǎi] gɔ̂ɔ dâai tâa bpai gàp kun", "ไปที่ไหนก็ได้ถ้าไปกับคุณ", "Anywhere is fine if I go with you."],
     ["aahǎan tai túk [jaan] arɔ̀i", "อาหารไทยทุกจานอร่อย", "Every Thai dish is delicious."],
-    ["rao rɔ́ɔng pleeng [prɔ́ɔm gan]", "เราร้องเพลงพร้อมกัน", "We sing together."]
+    ["rao rɔ́ɔng pleeng [prɔ́ɔm gan]", "เราร้องเพลงพร้อมกัน", "We sing together."],
+    ["weelaa mâi sabaai, aahǎan arai gɔ̂ɔ [mâi arɔ̀i]", "เวลาไม่สบาย อาหารอะไรก็ไม่อร่อย", "When you're sick, no food tastes good."],
+    ["pǒm láang rót [gìi kráng] gɔ̂ɔ mâi sa'àat prɔ́wâa man sòkgabpròk gəənbpai", "ผมล้างรถกี่ครั้งก็ไม่สะอาดเพราะว่ามันสกปรกเกินไป", "However many times I wash the car, it's not clean, because it's too dirty."],
+    ["káo gin pèt gèng mâak, pèt kɛ̂ɛnǎi gɔ̂ɔ [gin dâai]", "เขากินเผ็ดเก่งมาก เผ็ดแค่ไหนก็กินได้", "She's great with spicy food; she can eat it however hot."],
+    ["nai rót fai fáa tîi yîipùn, kon nǎi gɔ̂ɔ mâi kui [toorasàp]", "ในรถไฟฟ้าที่ญี่ปุ่น คนไหนก็ไม่คุยโทรศัพท์", "On trains in Japan, nobody talks on the phone."],
+    ["nǎng rʉ̂ang níi duu yangngai gɔ̂ɔ mâi [bʉ̀a]", "หนังเรื่องนี้ดูยังไงก็ไม่เบื่อ", "However I watch this movie, I never get bored of it."],
+    ["káo duu rûup krɔ̂ɔpkrua mʉ̂arài gɔ̂ɔ [kít tʉ̌ng]", "เขาดูรูปครอบครัวเมื่อไหร่ก็คิดถึง", "Whenever he looks at family photos, he misses them."]
   ],
   "qa": [
     {"ctx": "🍜 A friend asks what you want to eat. You don't mind.", "q": "kun yàak gin arai?", "a": "arai gɔ̂ɔ dâai"},

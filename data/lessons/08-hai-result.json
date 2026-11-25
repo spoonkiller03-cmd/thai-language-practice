@@ -27,7 +27,17 @@
     ["pûut hâi [dang-dang] nɔ̀i kâ", "พูดให้ดังๆหน่อยค่ะ", "Please speak a bit louder."],
     ["kǐan hâi [sǔai] ná", "เขียนให้สวยนะ", "Write neatly, OK?"],
     ["tam gaanbâan hâi sèt [gɔ̀ɔn] nɔɔn", "ทำการบ้านให้เสร็จก่อนนอน", "Finish your homework before bed."],
-    ["kruu pûut cháa-cháa [hâi] nákrian kâojai", "ครูพูดช้าๆให้นักเรียนเข้าใจ", "The teacher speaks slowly so the students understand."]
+    ["kruu pûut cháa-cháa [hâi] nákrian kâojai", "ครูพูดช้าๆให้นักเรียนเข้าใจ", "The teacher speaks slowly so the students understand."],
+    ["tam aahǎan hâi [arɔ̀i] ná", "ทำอาหารให้อร่อยนะ", "Make the food tasty, OK?"],
+    ["àan nángsʉ̌ʉ hâi [jòp] gɔ̀ɔn wan jan", "อ่านหนังสือให้จบก่อนวันจันทร์", "Finish reading the book before Monday."],
+    ["pûut hâi [chát] nɔ̀i", "พูดให้ชัดหน่อย", "Speak a bit more clearly."],
+    ["ɔ̀ɔk gamlang gaai túk wan hâi [kɛ̌ngrɛɛng]", "ออกกำลังกายทุกวันให้แข็งแรง", "Exercise every day to get strong."],
+    ["dʉ̀ʉm náam hâi [yə́] ná, aagàat rɔ́ɔn", "ดื่มน้ำให้เยอะนะ อากาศร้อน", "Drink lots of water, it's hot."],
+    ["kàp rót hâi [cháa-cháa] nɔ̀i", "ขับรถให้ช้าๆหน่อย", "Drive a bit more slowly."],
+    ["maa hâi [dtrong weelaa] ná", "มาให้ตรงเวลานะ", "Be on time, OK?"],
+    ["fʉ̀k pûut paasǎa tai hâi bpen [tammachâat]", "ฝึกพูดภาษาไทยให้เป็นธรรมชาติ", "Practise speaking Thai until it sounds natural."],
+    ["kǐan chʉ̂ʉ hâi [tùuk] ná", "เขียนชื่อให้ถูกนะ", "Write the name correctly, OK?"],
+    ["jɔ̀ɔt rót hâi [dii-dii]", "จอดรถให้ดีๆ", "Park the car properly."]
   ],
   "qa": [
     {"ctx": "🐶 Your dog is dirty. Tell someone what to do.", "q": "", "a": "àap náam mǎa hâi sa'àat"},

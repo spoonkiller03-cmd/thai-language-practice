@@ -50,7 +50,8 @@
     ["aahǎan pèt gəənbpai, chán gin mâi [wǎi]", "อาหารเผ็ดเกินไป ฉันกินไม่ไหว", "The food is too spicy; I can't handle it."],
     ["chán wâaináam mâi [bpen], mâi kəəi rian", "ฉันว่ายน้ำไม่เป็น ไม่เคยเรียน", "I can't swim; I never learned."],
     ["prûngníi chán bpai rian mâi [dâai], prɔ́ mii nát", "พรุ่งนี้ฉันไปเรียนไม่ได้ เพราะมีนัด", "Tomorrow I can't go to class because I have an appointment."],
-    ["kun kàp rót [bpen] mái?", "คุณขับรถเป็นไหม", "Do you know how to drive?"]
+    ["kun kàp rót [bpen] mái?", "คุณขับรถเป็นไหม", "Do you know how to drive?"],
+    ["dəən mâi [wǎi] lɛ́ɛo, nʉ̀ai mâak", "เดินไม่ไหวแล้ว เหนื่อยมาก", "I can't walk any more, I'm exhausted."]
   ],
   "qa": [
     {"ctx": "🏊 You never learned to swim.", "q": "kun wâaináam bpen mái?", "a": "wâaináam mâi bpen"},

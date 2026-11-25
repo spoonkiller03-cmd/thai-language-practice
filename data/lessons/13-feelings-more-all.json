@@ -53,7 +53,11 @@
     ["kun Hana mâi kəəi kàat rian, káo maa roongrian [túk] wan", "คุณฮานะไม่เคยขาดเรียน เขามาโรงเรียนทุกวัน", "Hana never misses class; she comes to school every day."],
     ["kɔ̌ɔ gaafɛɛ [ìik] 1 gɛ̂ɛo kâ", "ขอกาแฟอีก 1 แก้วค่ะ", "Can I have one more coffee, please?"],
     ["chán nɔɔn [táng] wan", "ฉันนอนทั้งวัน", "I slept all day."],
-    ["chán mii mʉʉtʉ̌ʉ 2 [krʉ̂ang]", "ฉันมีมือถือ 2 เครื่อง", "I have 2 phones."]
+    ["chán mii mʉʉtʉ̌ʉ 2 [krʉ̂ang]", "ฉันมีมือถือ 2 เครื่อง", "I have 2 phones."],
+    ["nǎng rʉ̂ang níi nâa-bʉ̀a, chán gɔ̂ɔləəi [nɔɔn làp]", "หนังเรื่องนี้น่าเบื่อ ฉันก็เลยนอนหลับ", "This movie is boring, so I fell asleep."],
+    ["chán kít tʉ̌ng [krɔ̂ɔpkrua] mâak", "ฉันคิดถึงครอบครัวมาก", "I miss my family a lot."],
+    ["mʉang tai aagàat [rɔ́ɔn] táng bpii", "เมืองไทยอากาศร้อนทั้งปี", "In Thailand it's hot all year."],
+    ["chán glìat [yung]", "ฉันเกลียดยุง", "I hate mosquitoes."]
   ],
   "qa": [
     {"ctx": "☕ You want one more coffee.", "q": "", "a": "kɔ̌ɔ gaafɛɛ ìik 1 gɛ̂ɛo kâ"},

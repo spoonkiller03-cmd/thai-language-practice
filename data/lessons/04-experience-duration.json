@@ -46,7 +46,13 @@
     ["káo [sùup burìi] maa naan 15 naatii lɛ́ɛo", "เขาสูบบุหรี่มานาน 15 นาทีแล้ว", "He has been smoking for 15 minutes."],
     ["kun rian paasǎa tai maa [naan tâorài] lɛ́ɛo?", "คุณเรียนภาษาไทยมานานเท่าไรแล้ว", "How long have you been studying Thai?"],
     ["kun gin kâao lɛ́ɛo rʉ́ yang? — [yang] kâ", "คุณกินข้าวแล้วหรือยัง — ยังค่ะ", "Have you eaten yet? — Not yet."],
-    ["kun kəəi bpai Chiang Mai mái? — [kəəi] kâ", "คุณเคยไปเชียงใหม่ไหม — เคยค่ะ", "Have you been to Chiang Mai? — Yes, I have."]
+    ["kun kəəi bpai Chiang Mai mái? — [kəəi] kâ", "คุณเคยไปเชียงใหม่ไหม — เคยค่ะ", "Have you been to Chiang Mai? — Yes, I have."],
+    ["kun kəəi [bpiin kǎo] mái?", "คุณเคยปีนเขาไหม", "Have you ever been mountain climbing?"],
+    ["chán mâi kəəi gin [túrian]", "ฉันไม่เคยกินทุเรียน", "I've never eaten durian."],
+    ["chán yùu grungtêep maa naan 2 [bpii] lɛ́ɛo", "ฉันอยู่กรุงเทพมา 2 ปีแล้ว", "I've lived in Bangkok for 2 years."],
+    ["káo tam gaanbâan [sèt] lɛ́ɛo rʉ́ yang?", "เขาทำการบ้านเสร็จแล้วหรือยัง", "Has she finished her homework yet?"],
+    ["kun kəəi [rɔ́ɔng hâi] dtɔɔn duu nǎng mái?", "คุณเคยร้องไห้ตอนดูหนังไหม", "Have you ever cried while watching a movie?"],
+    ["chán [fʉ̀k] wâaináam maa naan 1 bpii lɛ́ɛo", "ฉันฝึกว่ายน้ำมานาน 1 ปีแล้ว", "I've been training in swimming for a year."]
   ],
   "qa": [
     {"ctx": "🦗 You have never eaten insects.", "q": "kun kəəi gin malɛɛng mái?", "a": "mâi kəəi kâ"},

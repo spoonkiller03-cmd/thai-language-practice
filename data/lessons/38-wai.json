@@ -1,0 +1,50 @@
+{
+  "id": "wai",
+  "title": "wái: leave it there, do it in advance",
+  "source": "Journey 3 · Chapter 58 + board notes + homework + book p. 155",
+  "notes": [
+    "V + wái + preposition + place = put or leave something somewhere and it stays there: waang gunjɛɛ wái bon dtó (put the keys on the table).",
+    "Common verbs: waang (put down), gèp (keep, store), jɔ̀ɔt (park), sài (put in), lʉʉm (forget, leave behind), tíng (leave, abandon).",
+    "Preparation + wái + purpose = do something now, ready for later (close to pʉ̂a): gèp ngən wái bpai tîao (save money for a trip), sʉ́ʉ rôm wái chái dtɔɔn fǒn dtòk.",
+    "wái + hâi + person = done in advance for someone: tam aahǎan wái hâi krɔ̂ɔpkrua.",
+    "jam wái ná = remember this!"
+  ],
+  "generators": [],
+  "vocab": [
+    ["wái", "ไว้", "(after a verb) keep it there / in advance"],
+    ["jɔ̀ɔt", "จอด", "to park"],
+    ["dtûu yen", "ตู้เย็น", "fridge"],
+    ["wɛ̂ndtaa", "แว่นตา", "glasses"],
+    ["gasian", "เกษียณ", "to retire"],
+    ["bpaatîi", "ปาร์ตี้", "party"],
+    ["jam wái ná", "จำไว้นะ", "remember this!"]
+  ],
+  "sentences": [
+    ["chán [waang] gunjɛɛ wái bon dtó", "ฉันวางกุญแจไว้บนโต๊ะ", "I put the keys on the table."],
+    ["chán gèp nom wái nai [dtûu yen]", "ฉันเก็บนมไว้ในตู้เย็น", "I keep the milk in the fridge."],
+    ["káo [jɔ̀ɔt] rót wái nâa bâan", "เขาจอดรถไว้หน้าบ้าน", "He parked the car in front of the house."],
+    ["chán sʉ́ʉ [rôm] wái chái dtɔɔn fǒn dtòk", "ฉันซื้อร่มไว้ใช้ตอนฝนตก", "I bought an umbrella to use when it rains."],
+    ["chán gèp [ngən] wái bpai tîao", "ฉันเก็บเงินไว้ไปเที่ยว", "I'm saving money for a trip."],
+    ["chán sʉ́ʉ náam wái gin dtɔɔn [glaang kʉʉn]", "ฉันซื้อน้ำไว้กินตอนกลางคืน", "I bought water to drink at night."],
+    ["pǒm [lʉʉm] nángsʉ̌ʉ wái nai kɔndoo", "ผมลืมหนังสือไว้ในคอนโด", "I left my book in the condo."],
+    ["waang [wɛ̂ndtaa] wái bon nángsʉ̌ʉ", "วางแว่นตาไว้บนหนังสือ", "Put the glasses on the book."],
+    ["káo jɔ̀ɔt [mɔɔdtəəsai] wái nɔ̂ɔk bâan", "เขาจอดมอเตอร์ไซค์ไว้นอกบ้าน", "He parked the motorbike outside the house."],
+    ["sài [bpàakgaa] wái nai grabpǎo", "ใส่ปากกาไว้ในกระเป๋า", "Put the pen in the bag."],
+    ["chán tíng grabpǎo wái nai [tanaakaan]", "ฉันทิ้งกระเป๋าไว้ในธนาคาร", "I left my bag in the bank."],
+    ["mɛ̂ɛ tam aahǎan wái [hâi] krɔ̂ɔpkrua", "แม่ทำอาหารไว้ให้ครอบครัว", "Mum cooked food in advance for the family."],
+    ["pɔ̂ɔ sʉ́ʉ bâan wái yùu dtɔɔn [gasian]", "พ่อซื้อบ้านไว้อยู่ตอนเกษียณ", "Dad bought a house to live in when he retires."],
+    ["chán sák [pâa] wái sài bpai tam ngaan prûngníi", "ฉันซักผ้าไว้ใส่ไปทำงานพรุ่งนี้", "I washed clothes to wear to work tomorrow."],
+    ["rao sʉ́ʉ [kanǒm] wái gin dtɔɔn mii bpaatîi", "เราซื้อขนมไว้กินตอนมีปาร์ตี้", "We bought snacks to eat at the party."],
+    ["chán láang [jaan] wái hâi pʉ̂an", "ฉันล้างจานไว้ให้เพื่อน", "I washed the dishes for my friend (before they got back)."],
+    ["káo gèp ngən wái yùu dtɔɔn [gɛ̀ɛ]", "เขาเก็บเงินไว้อยู่ตอนแก่", "She's saving money for when she's old."],
+    ["chán sài [sʉ̂a] wái nai dtûu", "ฉันใส่เสื้อไว้ในตู้", "I put the shirts in the wardrobe."],
+    ["[jam] wái ná, prûngníi mii sɔ̀ɔp", "จำไว้นะ พรุ่งนี้มีสอบ", "Remember, there's a test tomorrow."],
+    ["tam gaanbâan wái hâi [kruu] lɛ́ɛo", "ทำการบ้านไว้ให้ครูแล้ว", "I've done the homework, ready for the teacher."]
+  ],
+  "qa": [
+    {"ctx": "🔑 Your partner asks where you put the keys. They're on the table.", "q": "waang gunjɛɛ wái tîinǎi?", "a": "waang wái bon dtó"},
+    {"ctx": "💰 A friend asks why you're saving money. It's for a trip to Chiang Mai.", "q": "gèp ngən wái tam arai?", "a": "gèp ngən wái bpai tîao chiang mài"},
+    {"ctx": "🥛 Mum asks where the milk is. It's in the fridge.", "q": "nom yùu tîinǎi?", "a": "gèp wái nai dtûu yen"},
+    {"ctx": "🐷 What are you saving money for?", "q": "kun gèp ngən wái tam arai?", "a": "(example) chán gèp ngən wái bpai tîao yîipùn"}
+  ]
+}

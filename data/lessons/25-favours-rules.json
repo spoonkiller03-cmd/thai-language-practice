@@ -45,7 +45,9 @@
     ["chán hâi fɛɛn [tam aahǎan]", "ฉันให้แฟนทำอาหาร", "I have my partner cook."],
     ["mɛ̂ɛ hâi lûuk tam gaanbâan [dǐao níi]", "แม่ให้ลูกทำการบ้านเดี๋ยวนี้", "Mum tells her child to do homework right now."],
     ["mɛ̂ɛ hâi lûuk gin [kanǒm]", "แม่ให้ลูกกินขนม", "Mum lets her child eat snacks."],
-    ["mɛ̂ɛ hâi lûuk glàp bâan [dtɔɔn dʉ̀k]", "แม่ให้ลูกกลับบ้านตอนดึก", "Mum lets her child come home late."]
+    ["mɛ̂ɛ hâi lûuk glàp bâan [dtɔɔn dʉ̀k]", "แม่ให้ลูกกลับบ้านตอนดึก", "Mum lets her child come home late."],
+    ["fàak sʉ́ʉ [gaafɛɛ] 1 gɛ̂ɛo nɔ̀i", "ฝากซื้อกาแฟ 1 แก้วหน่อย", "Could you buy me a coffee?"],
+    ["hâam [jɔ̀ɔt] rót tîinîi", "ห้ามจอดรถที่นี่", "No parking here."]
   ],
   "qa": [
     {"ctx": "🚕 At hotel reception: politely ask them to call a taxi for you.", "q": "", "a": "rɔ́pguan chûai rîak tɛ́ksîi hâi nɔ̀i kâ"},

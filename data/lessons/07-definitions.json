@@ -42,7 +42,15 @@
     ["'pǒnlamáai' [paasǎa anggrìt] bplɛɛ-wâa 'fruit'", "'ผลไม้' ภาษาอังกฤษแปลว่า fruit", "'pǒnlamáai' in English means 'fruit'."],
     ["kruu kʉʉ kon tîi [sɔ̌ɔn] nákrian", "ครูคือคนที่สอนนักเรียน", "A teacher is a person who teaches students."],
     ["Siam Paragon kʉʉ hâang tîi [yài] mâak", "สยามพารากอนคือห้างที่ใหญ่มาก", "Siam Paragon is a very big mall."],
-    ["'arɔ̀i' paasǎa anggrìt bplɛɛ-wâa arai?", "'อร่อย' ภาษาอังกฤษแปลว่าอะไร", "What does 'arɔ̀i' mean in English?"]
+    ["'arɔ̀i' paasǎa anggrìt bplɛɛ-wâa arai?", "'อร่อย' ภาษาอังกฤษแปลว่าอะไร", "What does 'arɔ̀i' mean in English?"],
+    ["Chatuchak kʉʉ [dtalàat] yài nai grungtêep", "จตุจักรคือตลาดใหญ่ในกรุงเทพ", "Chatuchak is a big market in Bangkok."],
+    ["mɔ̌ɔ kʉʉ kon tîi tam ngaan nai [roong-payaabaan]", "หมอคือคนที่ทำงานในโรงพยาบาล", "A doctor is a person who works in a hospital."],
+    ["'[mâi bpen rai]' mǎaikwaam-wâa 'it's OK, never mind'", "'ไม่เป็นไร' หมายความว่า 'it's OK, never mind'", "'mâi bpen rai' means 'it's OK, never mind'."],
+    ["sǒnggraan kʉʉ wan [bpii mài] tai", "สงกรานต์คือวันปีใหม่ไทย", "Songkran is Thai New Year."],
+    ["túrian kʉʉ [pǒnlamáai] tîi kon tai chɔ̂ɔp", "ทุเรียนคือผลไม้ที่คนไทยชอบ", "Durian is a fruit Thai people love."],
+    ["mɛ̂ɛbâan kʉʉ kon tîi [tam kwaam sa'àat] bâan", "แม่บ้านคือคนที่ทำความสะอาดบ้าน", "A housekeeper is a person who cleans houses."],
+    ["nák-dtên kʉʉ kon tîi [dtên] gèng", "นักเต้นคือคนที่เต้นเก่ง", "A dancer is someone who dances well."],
+    ["'[gròot]' paasǎa anggrìt bplɛɛ-wâa 'angry'", "'โกรธ' ภาษาอังกฤษแปลว่า 'angry'", "'gròot' in English means 'angry'."]
   ],
   "qa": [
     {"ctx": "🤔 A friend asks what 'arɔ̀i' means.", "q": "'arɔ̀i' paasǎa anggrìt bplɛɛ-wâa arai?", "a": "'arɔ̀i' paasǎa anggrìt bplɛɛ-wâa 'delicious'"},

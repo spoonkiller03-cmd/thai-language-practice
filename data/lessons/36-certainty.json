@@ -1,0 +1,50 @@
+{
+  "id": "certainty",
+  "title": "How sure? nɛ̂ɛ-nɛ̂ɛ, kong-jà, nâa-jà, àat-jà",
+  "source": "Journey 3 · board notes + homework + book p. 155",
+  "notes": [
+    "From most sure to least sure (board scale): nɛ̂ɛ-nɛ̂ɛ / nɛ̂ɛnɔɔn (definitely) → kong-jà (probably, I'm fairly sure) → nâa-jà (probably, it should be) → àat-jà (maybe, might) → mâi nâa-jà (unlikely) → mâi … nɛ̂ɛ-nɛ̂ɛ (definitely not).",
+    "kong-jà, nâa-jà, àat-jà go BEFORE the verb: káo àat-jà mâi maa. nɛ̂ɛ-nɛ̂ɛ / nɛ̂ɛnɔɔn go at the END: chán jà bpai nɛ̂ɛ-nɛ̂ɛ.",
+    "Definitely not: (jà) mâi + V + nɛ̂ɛ-nɛ̂ɛ / nɛ̂ɛnɔɔn: chán jà mâi sʉ́ʉ nɛ̂ɛnɔɔn.",
+    "nâa-jà mâi + V (probably doesn't) is a guess. The teacher corrected 'mâi chɔ̂ɔp talee nɛ̂ɛ-nɛ̂ɛ' to 'nâa-jà mâi chɔ̂ɔp talee' when we only guess from what we see.",
+    "kít wâa often comes first: kít wâa káo kong-jà chɔ̂ɔp."
+  ],
+  "generators": [],
+  "vocab": [
+    ["nɛ̂ɛ-nɛ̂ɛ", "แน่ๆ", "definitely, for sure"],
+    ["nɛ̂ɛnɔɔn", "แน่นอน", "certainly, of course"],
+    ["kong-jà", "คงจะ", "probably (fairly sure)"],
+    ["nâa-jà", "น่าจะ", "probably, should be"],
+    ["mâi nâa-jà", "ไม่น่าจะ", "unlikely, probably not"],
+    ["nɛ̂ɛjai", "แน่ใจ", "to be sure"],
+    ["fáa sǎi", "ฟ้าใส", "clear sky"]
+  ],
+  "sentences": [
+    ["chán jà tam gaanbâan 5 bprayòok [nɛ̂ɛ-nɛ̂ɛ]", "ฉันจะทำการบ้าน 5 ประโยคแน่ๆ", "I'll definitely do 5 sentences of homework."],
+    ["káo àat-jà mâi [maa] roongrian wanníi", "เขาอาจจะไม่มาโรงเรียนวันนี้", "He might not come to school today."],
+    ["chán tam ngaan sèt 6 moong krʉ̂ng, nâa-jà bpai [sǎai]", "ฉันทำงานเสร็จ 6 โมงครึ่ง น่าจะไปสาย", "I finish work at 6:30, so I'll probably be late."],
+    ["chán sʉ́ʉ [naalíkaa] hâi fɛɛn, káo kong-jà chɔ̂ɔp", "ฉันซื้อนาฬิกาให้แฟน เขาคงจะชอบ", "I bought my partner a watch; I think they'll like it."],
+    ["káo mâi bpai talee ləəi, nâa-jà mâi [chɔ̂ɔp] talee", "เขาไม่ไปทะเลเลย น่าจะไม่ชอบทะเล", "She never goes to the beach; she probably doesn't like it."],
+    ["fǒn [mâi nâa-jà] dtòk wanníi, fáa sǎi mâak", "ฝนไม่น่าจะตกวันนี้ ฟ้าใสมาก", "It probably won't rain today, the sky is very clear."],
+    ["chán jà mâi sʉ́ʉ Gucci [nɛ̂ɛnɔɔn], pɛɛng gəənbpai", "ฉันจะไม่ซื้อ Gucci แน่นอน แพงเกินไป", "I'm definitely not buying Gucci, it's too expensive."],
+    ["rót dtìt mâak, káo [àat-jà] maa sǎai", "รถติดมาก เขาอาจจะมาสาย", "The traffic is bad, he might be late."],
+    ["ráan níi kon yə́ mâak, aahǎan [kong-jà] arɔ̀i", "ร้านนี้คนเยอะมาก อาหารคงจะอร่อย", "This place is packed, the food is probably good."],
+    ["káo pûut paasǎa tai gèng mâak, [nâa-jà] yùu mʉang tai naan lɛ́ɛo", "เขาพูดภาษาไทยเก่งมาก น่าจะอยู่เมืองไทยนานแล้ว", "She speaks Thai so well, she has probably lived in Thailand a long time."],
+    ["kun [nɛ̂ɛjai] rʉ̌ʉ bplàao wâa wanníi mâi mii rian?", "คุณแน่ใจหรือเปล่าว่าวันนี้ไม่มีเรียน", "Are you sure there's no class today?"],
+    ["chán jà mâi [lʉʉm] wan gə̀ət kun nɛ̂ɛ-nɛ̂ɛ", "ฉันจะไม่ลืมวันเกิดคุณแน่ๆ", "I definitely won't forget your birthday."],
+    ["dtɔɔn yen fǒn àat-jà dtòk, ao [rôm] bpai dûai", "ตอนเย็นฝนอาจจะตก เอาร่มไปด้วย", "It might rain this evening, take an umbrella."],
+    ["káo mâi ráp toorasàp, kong-jà [nɔɔn] yùu", "เขาไม่รับโทรศัพท์ คงจะนอนอยู่", "He's not answering his phone, he's probably asleep."],
+    ["Gucci pɛɛng mâak, káo mâi nâa-jà [sʉ́ʉ]", "กุชชี่แพงมาก เขาไม่น่าจะซื้อ", "Gucci is very expensive, she probably won't buy it."],
+    ["pɔ̂ɔ bpen [mɔ̌ɔ], káo nâa-jà rúu", "พ่อเป็นหมอ เขาน่าจะรู้", "Dad is a doctor, he should know."],
+    ["ngaan wan gə̀ət jà [sanùk] nɛ̂ɛnɔɔn", "งานวันเกิดจะสนุกแน่นอน", "The birthday party will definitely be fun."],
+    ["wanníi káo mâi maa [tam ngaan], àat-jà mâi sabaai", "วันนี้เขาไม่มาทำงาน อาจจะไม่สบาย", "He didn't come to work today, maybe he's sick."],
+    ["bpii nâa chán àat-jà bpai rian tîi [gaolǐi]", "ปีหน้าฉันอาจจะไปเรียนที่เกาหลี", "Next year I might go and study in Korea."],
+    ["prûngníi rao jà bpai [tʉ̌ng] 8 moong cháao nɛ̂ɛ-nɛ̂ɛ", "พรุ่งนี้เราจะไปถึง 8 โมงเช้าแน่ๆ", "Tomorrow we'll definitely arrive at 8 a.m."]
+  ],
+  "qa": [
+    {"ctx": "🎁 A friend asks if your mum will like the gift. You're fairly sure.", "q": "kun kít wâa mɛ̂ɛ jà chɔ̂ɔp mǎi?", "a": "kong-jà chɔ̂ɔp"},
+    {"ctx": "☔ Will it rain this evening? You're not sure.", "q": "dtɔɔn yen fǒn jà dtòk mǎi?", "a": "àat-jà dtòk"},
+    {"ctx": "🍰 You're on a diet. Someone offers cake. Definitely not!", "q": "gin kéek mǎi?", "a": "mâi gin nɛ̂ɛ-nɛ̂ɛ"},
+    {"ctx": "🕘 The traffic is terrible. Your friend asks if you'll be on time.", "q": "jà maa tan mǎi?", "a": "nâa-jà bpai sǎai"}
+  ]
+}

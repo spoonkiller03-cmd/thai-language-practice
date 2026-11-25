@@ -60,7 +60,13 @@
     ["rao mâi kuan [lên mʉʉtʉ̌ʉ] nai roong-nǎng", "เราไม่ควรเล่นมือถือในโรงหนัง", "We shouldn't be on our phones in the cinema."],
     ["chán [bpùat hǔa] mâak", "ฉันปวดหัวมาก", "I have a bad headache."],
     ["chán jèp [táao]", "ฉันเจ็บเท้า", "My foot hurts."],
-    ["kun dtɔ̂ng taan yaa [yangngai]?", "คุณต้องทานยายังไง", "How do you have to take the medicine?"]
+    ["kun dtɔ̂ng taan yaa [yangngai]?", "คุณต้องทานยายังไง", "How do you have to take the medicine?"],
+    ["chán bpùat [lǎng] prɔ́ nâng tam ngaan táng wan", "ฉันปวดหลังเพราะนั่งทำงานทั้งวัน", "My back aches because I sit at work all day."],
+    ["tâa bpen kâi, kun kuan [nɔɔn] yə́-yə́", "ถ้าเป็นไข้ คุณควรนอนเยอะๆ", "If you have a fever, you should sleep a lot."],
+    ["káo jèp [dtaa] prɔ́ lên mʉʉtʉ̌ʉ naan", "เขาเจ็บตาเพราะเล่นมือถือนาน", "His eyes hurt because he was on his phone for so long."],
+    ["rao mâi kuan gin [kanǒm] gɔ̀ɔn nɔɔn", "เราไม่ควรกินขนมก่อนนอน", "We shouldn't eat sweets before bed."],
+    ["taan yaa [lǎng aahǎan] túk kráng", "ทานยาหลังอาหารทุกครั้ง", "Take the medicine after every meal."],
+    ["weelaa jèp kɔɔ, chán dʉ̀ʉm [náam ùn]", "เวลาเจ็บคอ ฉันดื่มน้ำอุ่น", "When I have a sore throat, I drink warm water."]
   ],
   "qa": [
     {"ctx": "🤒 You have a fever.", "q": "kun bpen arai?", "a": "chán bpen kâi"},

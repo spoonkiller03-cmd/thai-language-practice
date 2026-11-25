@@ -31,7 +31,16 @@
     ["chán tùuk yung [gàt] táng kʉʉn", "ฉันถูกยุงกัดทั้งคืน", "I got bitten by mosquitoes all night."],
     ["kun Tim tùuk [mɛ̂ɛ] wâa prɔ́ glàp bâan dʉ̀k", "คุณทิมถูกแม่ว่าเพราะกลับบ้านดึก", "Tim got told off by his mum for coming home late."],
     ["rót kɔ̌ɔng pɔ̂ɔ [tùuk] chon", "รถของพ่อถูกชน", "Dad's car got hit."],
-    ["tâa tíng kayà bon tanǒn, kun jà tùuk dtamrùat [jàp]", "ถ้าทิ้งขยะบนถนน คุณจะถูกตำรวจจับ", "If you throw rubbish on the street, the police will catch you."]
+    ["tâa tíng kayà bon tanǒn, kun jà tùuk dtamrùat [jàp]", "ถ้าทิ้งขยะบนถนน คุณจะถูกตำรวจจับ", "If you throw rubbish on the street, the police will catch you."],
+    ["mǎa tùuk [rót] chon", "หมาถูกรถชน", "The dog was hit by a car."],
+    ["dèk tùuk mɛ̂ɛ [dù] prɔ́ mâi tam gaanbâan", "เด็กถูกแม่ดุเพราะไม่ทำการบ้าน", "The kid got scolded by Mum for not doing homework."],
+    ["káo tùuk [fɛɛn] tíng", "เขาถูกแฟนทิ้ง", "He got dumped by his girlfriend."],
+    ["chán tùuk [nguu] gàt", "ฉันถูกงูกัด", "I got bitten by a snake."],
+    ["kamooy tùuk jàp dtɔɔn [glaang kʉʉn]", "ขโมยถูกจับตอนกลางคืน", "The thief was caught at night."],
+    ["mɔɔdtəəsai kɔ̌ɔng káo tùuk kamooy [mʉ̂awaan]", "มอเตอร์ไซค์ของเขาถูกขโมยเมื่อวาน", "His motorbike was stolen yesterday."],
+    ["pǒm tùuk yung gàt, [kan] mâak", "ผมถูกยุงกัด คันมาก", "I got bitten by mosquitoes; it's really itchy."],
+    ["kayà tùuk tíng bon [tanǒn] yə́ mâak", "ขยะถูกทิ้งบนถนนเยอะมาก", "Lots of rubbish gets thrown on the street."],
+    ["dèk mâi kuan tùuk [dtii]", "เด็กไม่ควรถูกตี", "Children shouldn't be hit."]
   ],
   "qa": [
     {"ctx": "🐕 Turn it around with tùuk: mǎa gàt dèk pûuchaai.", "q": "", "a": "dèk pûuchaai tùuk mǎa gàt"},

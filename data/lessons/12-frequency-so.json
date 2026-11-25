@@ -41,7 +41,15 @@
     ["chán bpai tîao bɔ̀i-bɔ̀i, gɔ̂ɔləəi kəəi bpai [lǎai] bpratêet", "ฉันไปเที่ยวบ่อยๆ ก็เลยเคยไปหลายประเทศ", "I travel a lot, so I've been to many countries."],
     ["nɔ́ɔng sǎao yàak bpen nák-dtên tîi [mii chʉ̂ʉ sǐang], káo gɔ̂ɔləəi rian dtên hip-hop", "น้องสาวอยากเป็นนักเต้นที่มีชื่อเสียง เขาก็เลยเรียนเต้นฮิปฮอป", "My younger sister wants to be a famous dancer, so she's learning hip-hop."],
     ["fǒn dtòk, chán gɔ̂ɔləəi mâi bpai [fítnèet]", "ฝนตก ฉันก็เลยไม่ไปฟิตเนส", "It's raining, so I'm not going to the gym."],
-    ["kun bpai fítnèet [bɔ̀i kɛ̂ɛnǎi]?", "คุณไปฟิตเนสบ่อยแค่ไหน", "How often do you go to the gym?"]
+    ["kun bpai fítnèet [bɔ̀i kɛ̂ɛnǎi]?", "คุณไปฟิตเนสบ่อยแค่ไหน", "How often do you go to the gym?"],
+    ["chán mâi kɔ̂i [dʉ̀ʉm] lâo", "ฉันไม่ค่อยดื่มเหล้า", "I don't really drink alcohol."],
+    ["káo lên mʉʉtʉ̌ʉ dtalɔ̀ɔt, káo gɔ̂ɔləəi [ngûang nɔɔn] nai hɔ̂ng rian", "เขาเล่นมือถือตลอด เขาก็เลยง่วงนอนในห้องเรียน", "He's on his phone all the time, so he's sleepy in class."],
+    ["chán mâi duu nǎng [pǐi] ləəi", "ฉันไม่ดูหนังผีเลย", "I never watch horror movies."],
+    ["kun gin aahǎan tai bɔ̀i kɛ̂ɛnǎi? — gin [túk wan] kâ", "คุณกินอาหารไทยบ่อยแค่ไหน กินทุกวันค่ะ", "How often do you eat Thai food? — Every day."],
+    ["rót dtìt mâak, chán gɔ̂ɔləəi [kʉ̂n rót fai fáa]", "รถติดมาก ฉันก็เลยขึ้นรถไฟฟ้า", "The traffic was bad, so I took the skytrain."],
+    ["nák-sadɛɛng kon níi mii chʉ̂ʉ sǐang, kon tai túk kon [rúujàk]", "นักแสดงคนนี้มีชื่อเสียง คนไทยทุกคนรู้จัก", "This actor is famous; every Thai person knows him."],
+    ["chán [kàat rian] bɔ̀i-bɔ̀i, gɔ̂ɔləəi pûut mâi gèng", "ฉันขาดเรียนบ่อยๆ ก็เลยพูดไม่เก่ง", "I often miss class, so I don't speak well."],
+    ["chán tam gaanbâan [eeng]", "ฉันทำการบ้านเอง", "I do my homework by myself."]
   ],
   "qa": [
     {"ctx": "💵 You almost always pay with cash.", "q": "kun chái ngən sòt bɔ̀i kɛ̂ɛnǎi?", "a": "chán chái ngən sòt bɔ̀i-bɔ̀i"},

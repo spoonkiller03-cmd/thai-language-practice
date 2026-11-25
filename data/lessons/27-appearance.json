@@ -54,7 +54,13 @@
     ["mǎa dtua níi jamùuk [bɛ̀ɛn]", "หมาตัวนี้จมูกแบน", "This dog has a flat nose."],
     ["kun dtaa mii [nùat krao] sǐi kǎao", "คุณตามีหนวดเคราสีขาว", "Grandpa has a white moustache and beard."],
     ["dtɔɔn dèk chán [ûan], dtɔɔnníi pɔ̌ɔm long", "ตอนเด็กฉันอ้วน ตอนนี้ผอมลง", "I was chubby as a kid; now I've got thinner."],
-    ["nákrian kon mài dtaa [dtoo] lɛ́ɛo gɔ̂ɔ kíu baang", "นักเรียนคนใหม่ตาโตแล้วก็คิ้วบาง", "The new student has big eyes and thin eyebrows."]
+    ["nákrian kon mài dtaa [dtoo] lɛ́ɛo gɔ̂ɔ kíu baang", "นักเรียนคนใหม่ตาโตแล้วก็คิ้วบาง", "The new student has big eyes and thin eyebrows."],
+    ["nɔ́ɔng chaai pǒm [yàksòk], nâarák mâak", "น้องชายผมหยักศก น่ารักมาก", "My younger brother has wavy hair; he's so cute."],
+    ["nák-sadɛɛng kon níi jamùuk [dòong]", "นักแสดงคนนี้จมูกโด่ง", "This actor has a high-bridged nose."],
+    ["pʉ̂an chán bpàak [nǎa], yím sǔai", "เพื่อนฉันปากหนา ยิ้มสวย", "My friend has full lips and a lovely smile."],
+    ["kun yaai pǒm [sǐi kǎao] lɛ́ɛo", "คุณยายผมสีขาวแล้ว", "Grandma's hair is white now."],
+    ["pûuchaai kon nán mii [krao] yaao", "ผู้ชายคนนั้นมีเครายาว", "That man has a long beard."],
+    ["mɛɛo dtua níi dtaa [lék]", "แมวตัวนี้ตาเล็ก", "This cat has small eyes."]
   ],
   "qa": [
     {"ctx": "🧔 Describe a man with a square face and a beard.", "q": "káo nâadtaa bpen yangngai?", "a": "káo nâa lìam, mii krao"},

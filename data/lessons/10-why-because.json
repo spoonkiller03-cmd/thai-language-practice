@@ -28,7 +28,18 @@
     ["prɔ́-wâa grungtêep [sadùak] mâak", "เพราะว่ากรุงเทพสะดวกมาก", "Because Bangkok is very convenient."],
     ["tammai kun mâi maa rian mʉ̂awaan? — prɔ́-wâa chán [mâi sabaai]", "ทำไมคุณไม่มาเรียนเมื่อวาน — เพราะว่าฉันไม่สบาย", "Why didn't you come to class yesterday? — Because I was sick."],
     ["káo nɔɔn mâi làp [prɔ́-wâa] gin gaafɛɛ yə́ gəənbpai", "เขานอนไม่หลับเพราะว่ากินกาแฟเยอะเกินไป", "He can't sleep because he drank too much coffee."],
-    ["tammai kun pûut paasǎa anggrìt [dâai]?", "ทำไมคุณพูดภาษาอังกฤษได้", "How come you can speak English?"]
+    ["tammai kun pûut paasǎa anggrìt [dâai]?", "ทำไมคุณพูดภาษาอังกฤษได้", "How come you can speak English?"],
+    ["tammai kun rian [paasǎa tai]?", "ทำไมคุณเรียนภาษาไทย", "Why are you learning Thai?"],
+    ["prɔ́-wâa chán yàak kui gàp [kon tai]", "เพราะว่าฉันอยากคุยกับคนไทย", "Because I want to talk with Thai people."],
+    ["tammai káo [sǐajai]? — prɔ́-wâa mǎa kɔ̌ɔng káo bpùai", "ทำไมเขาเสียใจ เพราะว่าหมาของเขาป่วย", "Why is she sad? — Because her dog is sick."],
+    ["chán mâi bpai talee prɔ́-wâa [fǒn] dtòk", "ฉันไม่ไปทะเลเพราะว่าฝนตก", "I'm not going to the beach because it's raining."],
+    ["tammai rót dtìt? — prɔ́-wâa bpen weelaa [lə̂ək ngaan]", "ทำไมรถติด เพราะว่าเป็นเวลาเลิกงาน", "Why is there traffic? — Because it's the time people finish work."],
+    ["tammai kun [nʉ̀ai]? — prɔ́-wâa mʉ̂akʉʉn nɔɔn dtii 3", "ทำไมคุณเหนื่อย เพราะว่าเมื่อคืนนอนตี 3", "Why are you tired? — Because I went to bed at 3 a.m."],
+    ["káo chɔ̂ɔp grungtêep prɔ́-wâa mii [aahǎan] arɔ̀i yə́", "เขาชอบกรุงเทพเพราะว่ามีอาหารอร่อยเยอะ", "He likes Bangkok because there's lots of good food."],
+    ["tammai kun mâi gin [pèt]? — prɔ́-wâa jèp tɔ́ɔng", "ทำไมคุณไม่กินเผ็ด เพราะว่าเจ็บท้อง", "Why don't you eat spicy food? — Because it hurts my stomach."],
+    ["chán [yáai] maa yùu Sukhumvit prɔ́-wâa sadùak", "ฉันย้ายมาอยู่สุขุมวิทเพราะว่าสะดวก", "I moved to Sukhumvit because it's convenient."],
+    ["tammai dèk-dèk chɔ̂ɔp [sǔan sanùk]? — prɔ́-wâa sanùk", "ทำไมเด็กๆชอบสวนสนุก เพราะว่าสนุก", "Why do kids like amusement parks? — Because they're fun."],
+    ["káo maa sǎai prɔ́-wâa [rót dtìt]", "เขามาสายเพราะว่ารถติด", "He was late because of the traffic."]
   ],
   "qa": [
     {"ctx": "🤒 You missed class yesterday because you were sick.", "q": "tammai kun mâi maa rian mʉ̂awaan?", "a": "prɔ́-wâa chán mâi sabaai"},

@@ -55,7 +55,9 @@
     ["chán [kîi-rɔ́ɔn], chɔ̂ɔp dʉ̀ʉm náam yen", "ฉันขี้ร้อน ชอบดื่มน้ำเย็น", "I always feel hot; I like drinking cold water."],
     ["weelaa [aarom] mâi dii, chán chɔ̂ɔp fang pleeng", "เวลาอารมณ์ไม่ดี ฉันชอบฟังเพลง", "When I'm in a bad mood, I like listening to music."],
     ["káo bpen kon [jingjang], mâi kɔ̂i yím", "เขาเป็นคนจริงจัง ไม่ค่อยยิ้ม", "He's a serious person; he doesn't smile much."],
-    ["nákrian tîinîi [sùpâap] mâak", "นักเรียนที่นี่สุภาพมาก", "The students here are very polite."]
+    ["nákrian tîinîi [sùpâap] mâak", "นักเรียนที่นี่สุภาพมาก", "The students here are very polite."],
+    ["pʉ̂an kon níi [kîi-glua], mâi glâa duu nǎng pǐi", "เพื่อนคนนี้ขี้กลัว ไม่กล้าดูหนังผี", "This friend is a scaredy-cat; he doesn't dare watch horror movies."],
+    ["káo [jai-diao], rák fɛɛn kon diao", "เขาใจเดียว รักแฟนคนเดียว", "He's faithful; he loves only his partner."]
   ],
   "qa": [
     {"ctx": "🐱 Your cat gets angry easily.", "q": "mɛɛo kɔ̌ɔng kun nísǎi bpen yangngai?", "a": "mɛɛo kɔ̌ɔng chán kîi-moohǒo"},

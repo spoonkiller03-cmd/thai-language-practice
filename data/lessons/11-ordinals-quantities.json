@@ -47,7 +47,13 @@
     ["nákrian túk kon chɔ̂ɔp [kruu]", "นักเรียนทุกคนชอบครู", "All the students like the teacher."],
     ["chán kəəi bpai puugèt [lǎai] kráng", "ฉันเคยไปภูเก็ตหลายครั้ง", "I've been to Phuket many times."],
     ["[baang] wan chán mâi yàak tam ngaan", "บางวันฉันไม่อยากทำงาน", "Some days I don't feel like working."],
-    ["kon tîi 3 [kʉʉ] fɛɛn chán", "คนที่ 3 คือแฟนฉัน", "The third person is my partner."]
+    ["kon tîi 3 [kʉʉ] fɛɛn chán", "คนที่ 3 คือแฟนฉัน", "The third person is my partner."],
+    ["mɛɛo túk dtua chɔ̂ɔp [nɔɔn]", "แมวทุกตัวชอบนอน", "All cats love sleeping."],
+    ["kon tai lǎai kon chɔ̂ɔp gin [pèt]", "คนไทยหลายคนชอบกินเผ็ด", "Many Thai people like spicy food."],
+    ["nákrian baang kon maa [sǎai]", "นักเรียนบางคนมาสาย", "Some students come late."],
+    ["chán kəəi bpai Chiang Mai 2 [kráng]", "ฉันเคยไปเชียงใหม่ 2 ครั้ง", "I've been to Chiang Mai twice."],
+    ["dèk dtɛ̀ɛlá kon dâai kanǒm 1 [tǔng]", "เด็กแต่ละคนได้ขนม 1 ถุง", "Each child gets one bag of sweets."],
+    ["kon tîi 1 [sài] sʉ̂a sǐi dɛɛng", "คนที่ 1 ใส่เสื้อสีแดง", "The first person is wearing a red shirt."]
   ],
   "qa": [
     {"ctx": "🐱🐱🐱 You have 3 cats. The 2nd one is the cutest.", "q": "mɛɛo dtua nǎi nâa-rák tîisùt?", "a": "mɛɛo dtua tîi 2 nâa-rák tîisùt"},

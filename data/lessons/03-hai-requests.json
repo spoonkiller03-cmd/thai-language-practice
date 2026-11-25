@@ -40,7 +40,14 @@
     ["chûai [bpìt] ɛɛ nɔ̀i kâ", "ช่วยปิดแอร์หน่อยค่ะ", "Please turn off the AC."],
     ["kɔ̌ɔ [náam] nɔ̀i kâ", "ขอน้ำหน่อยค่ะ", "Can I have some water, please?"],
     ["pʉ̂an sʉ́ʉ gaafɛɛ [hâi] chán", "เพื่อนซื้อกาแฟให้ฉัน", "My friend buys coffee for me."],
-    ["chûai pûut [cháa-cháa] nɔ̀i kâ", "ช่วยพูดช้าๆหน่อยค่ะ", "Please speak slowly."]
+    ["chûai pûut [cháa-cháa] nɔ̀i kâ", "ช่วยพูดช้าๆหน่อยค่ะ", "Please speak slowly."],
+    ["pɔ̂ɔ sʉ́ʉ kanǒm hâi [lûuk]", "พ่อซื้อขนมให้ลูก", "Dad buys snacks for his kids."],
+    ["chûai [tàai rûup] hâi nɔ̀i dâai mǎi kâ?", "ช่วยถ่ายรูปให้หน่อยได้ไหมคะ", "Could you take a photo for me, please?"],
+    ["fɛɛn [sák pâa] hâi chán túk aatít", "แฟนซักผ้าให้ฉันทุกอาทิตย์", "My partner does the laundry for me every week."],
+    ["chûai [rɔɔ] chán nɔ̀i ná", "ช่วยรอฉันหน่อยนะ", "Please wait for me."],
+    ["kɔ̌ɔ [kâao pàt] 1 jaan kâ", "ขอข้าวผัด 1 จานค่ะ", "One fried rice, please."],
+    ["chán sɔ̌ɔn paasǎa anggrìt hâi [pʉ̂an] kon tai", "ฉันสอนภาษาอังกฤษให้เพื่อนคนไทย", "I teach English to a Thai friend."],
+    ["kɔ̌ɔ [yɛ́ɛk] bin nɔ̀i kâ", "ขอแยกบิลหน่อยค่ะ", "Separate bills, please."]
   ],
   "qa": [
     {"ctx": "💳 You're paying at a shop but you only have a card.", "q": "", "a": "kɔ̌ɔ jàai bpen bàt nɔ̀i kâ"},

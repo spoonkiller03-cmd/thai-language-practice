@@ -37,7 +37,10 @@
     ["sʉ́ʉ aahǎan pɛɛng pʉ̂a [mɛɛo]", "ซื้ออาหารแพงเพื่อแมว", "I buy expensive food for the cat."],
     ["rian paasǎa tai [pʉ̂a] duu sii-rîi tai", "เรียนภาษาไทยเพื่อดูซีรีส์ไทย", "I study Thai so I can watch Thai series."],
     ["bprayàt ngən pʉ̂a [bpai tîao] bɔ̀i-bɔ̀i", "ประหยัดเงินเพื่อไปเที่ยวบ่อยๆ", "I save money so I can travel often."],
-    ["chán ɔ̀ɔk gamlang gaai [pʉ̂a] sùkkapâap", "ฉันออกกำลังกายเพื่อสุขภาพ", "I exercise for my health."]
+    ["chán ɔ̀ɔk gamlang gaai [pʉ̂a] sùkkapâap", "ฉันออกกำลังกายเพื่อสุขภาพ", "I exercise for my health."],
+    ["gaanbâan yə́ tamhâi nákrian [krîat]", "การบ้านเยอะทำให้นักเรียนเครียด", "Lots of homework stresses the students."],
+    ["chán tam kéek pʉ̂a [mɛ̂ɛ]", "ฉันทำเค้กเพื่อแม่", "I'm making a cake for Mum."],
+    ["rɔɔngtáao kûu níi sǎmràp [wîng]", "รองเท้าคู่นี้สำหรับวิ่ง", "These shoes are for running."]
   ],
   "qa": [
     {"ctx": "🩱 What's a swimsuit for?", "q": "chút wâaináam sǎmràp arai?", "a": "chút wâaináam sǎmràp wâaináam"},

@@ -1,0 +1,49 @@
+{
+  "id": "even-if-despite",
+  "title": "Even if / even though: tʉ̌ng … gɔ̂ɔ, táng-táng tîi … gɔ̂ɔ, gan tə̀",
+  "source": "Journey 3 · board notes + homework + book p. 120",
+  "notes": [
+    "tʉ̌ng … gɔ̂ɔ = even if. The situation is imagined or in the future: tʉ̌ng prûngníi fǒn dtòk, chán gɔ̂ɔ jà bpai (even if it rains tomorrow, I'll go).",
+    "táng-táng tîi … gɔ̂ɔ / yang = even though, despite. The situation is a real fact, in the past or now: táng-táng tîi mʉ̂awaan mâi sabaai, pǒm gɔ̂ɔ yang maa roongrian.",
+    "Time line from the board: táng-táng tîi = past → now (it really happened). tʉ̌ng = now → future (it might happen).",
+    "gɔ̂ɔ goes after the subject of the second part: …, chán gɔ̂ɔ …. yang (still) often joins it: gɔ̂ɔ yang ….",
+    "V + gan tə̀ = let's … (friendly suggestion): bpai gin kâao gan tə̀."
+  ],
+  "generators": [],
+  "vocab": [
+    ["táng-táng tîi … gɔ̂ɔ", "ทั้งๆที่…ก็", "even though, despite"],
+    ["gan tə̀", "กันเถอะ", "let's …"],
+    ["chát", "ชัด", "clear (speech, picture)"],
+    ["pláatsàdtìk", "พลาสติก", "plastic"]
+  ],
+  "sentences": [
+    ["[tʉ̌ng] prûngníi mâi sabaai, chán gɔ̂ɔ jà bpai rian tennis", "ถึงพรุ่งนี้ไม่สบาย ฉันก็จะไปเรียนเทนนิส", "Even if I'm sick tomorrow, I'll still go to tennis class."],
+    ["tʉ̌ng [fǒn] dtòk, pǒm gɔ̂ɔ jà bpai tîao", "ถึงฝนตก ผมก็จะไปเที่ยว", "Even if it rains, I'll still go out."],
+    ["tʉ̌ng jèp lǎng, pǒm gɔ̂ɔ jà bpai [fítnèet]", "ถึงเจ็บหลัง ผมก็จะไปฟิตเนส", "Even if my back hurts, I'll still go to the gym."],
+    ["tʉ̌ng yàak [nɔɔn], chán gɔ̂ɔ jà maa rian paasǎa tai", "ถึงอยากนอน ฉันก็จะมาเรียนภาษาไทย", "Even if I want to sleep, I'll come to Thai class."],
+    ["tʉ̌ng mâi chɔ̂ɔp rót dtìt, káo gɔ̂ɔ [dtɔ̂ng] tam ngaan nai grungtêep", "ถึงไม่ชอบรถติด เขาก็ต้องทำงานในกรุงเทพ", "Even if he hates traffic, he has to work in Bangkok."],
+    ["tʉ̌ng mâi chʉ̂a rʉ̂ang pǐi, chán gɔ̂ɔ [glua]", "ถึงไม่เชื่อเรื่องผี ฉันก็กลัว", "Even if I don't believe in ghosts, I'm still scared."],
+    ["tʉ̌ng raakaa pɛɛng, káo gɔ̂ɔ jà [sʉ́ʉ]", "ถึงราคาแพง เขาก็จะซื้อ", "Even if it's expensive, she'll buy it."],
+    ["tʉ̌ng mâi mii [ngən], rao gɔ̂ɔ mii kwaam-sùk dâai", "ถึงไม่มีเงิน เราก็มีความสุขได้", "Even without money, we can be happy."],
+    ["tʉ̌ng kun mâi chɔ̂ɔp, chán gɔ̂ɔ jà [dtɛ̀ngngaan] gàp káo", "ถึงคุณไม่ชอบ ฉันก็จะแต่งงานกับเขา", "Even if you don't like it, I'll marry him."],
+    ["[táng-táng tîi] mʉ̂awaan mâi sabaai, pǒm gɔ̂ɔ yang maa roongrian", "ทั้งๆที่เมื่อวานไม่สบาย ผมก็ยังมาโรงเรียน", "Even though I was sick yesterday, I still came to school."],
+    ["táng-táng tîi rian paasǎa tai túkwan, chán gɔ̂ɔ pûut mâi [gèng]", "ทั้งๆที่เรียนภาษาไทยทุกวัน ฉันก็พูดไม่เก่ง", "Even though I study Thai every day, I don't speak it well."],
+    ["táng-táng tîi mâi mii ngən, chán gɔ̂ɔ bpai [tîao]", "ทั้งๆที่ไม่มีเงิน ฉันก็ไปเที่ยว", "Even though I had no money, I went on a trip."],
+    ["táng-táng tîi gin gaafɛɛ 3 gɛ̂ɛo, chán gɔ̂ɔ [ngûang] nɔɔn", "ทั้งๆที่กินกาแฟ 3 แก้ว ฉันก็ง่วงนอน", "Even though I had 3 coffees, I'm still sleepy."],
+    ["táng-táng tîi wanníi rúusʉ̀k [nʉ̀ai], chán gɔ̂ɔ bpai rian tennis", "ทั้งๆที่วันนี้รู้สึกเหนื่อย ฉันก็ไปเรียนเทนนิส", "Even though I feel tired today, I'm going to tennis class."],
+    ["táng-táng tîi pûut paasǎa tai mâi [chát], káo gɔ̂ɔ payaayaam pûut túkwan", "ทั้งๆที่พูดภาษาไทยไม่ชัด เขาก็พยายามพูดทุกวัน", "Even though his Thai isn't clear, he tries to speak every day."],
+    ["táng-táng tîi lôok rɔ́ɔn mâak, kon gɔ̂ɔ yang chái [pláatsàdtìk] yə́", "ทั้งๆที่โลกร้อนมาก คนก็ยังใช้พลาสติกเยอะ", "Even though the planet is so hot, people still use lots of plastic."],
+    ["táng-táng tîi láang jaan lɛ́ɛo, mɛ̂ɛ gɔ̂ɔ láang [ìik tii]", "ทั้งๆที่ล้างจานแล้ว แม่ก็ล้างอีกที", "Even though I'd washed the dishes, Mum washed them again."],
+    ["táng-táng tîi mɛ̂ɛ [hâam], dèk gɔ̂ɔ yang gin kanǒm", "ทั้งๆที่แม่ห้าม เด็กก็ยังกินขนม", "Even though Mum said no, the kid still ate sweets."],
+    ["bpai [tàai rûup] gan tə̀", "ไปถ่ายรูปกันเถอะ", "Let's go and take photos."],
+    ["wanníi aagàat dii, bpai [talee] gan tə̀", "วันนี้อากาศดี ไปทะเลกันเถอะ", "The weather's nice today, let's go to the beach."],
+    ["hǐu lɛ́ɛo, [gin] kâao gan tə̀", "หิวแล้ว กินข้าวกันเถอะ", "I'm hungry, let's eat."],
+    ["kruu pûut [reo] kɛ̂ɛnǎi, nákrian gɔ̂ɔ kâojai", "ครูพูดเร็วแค่ไหน นักเรียนก็เข้าใจ", "However fast the teacher speaks, the students understand."]
+  ],
+  "qa": [
+    {"ctx": "🌧️ Rain is forecast for tomorrow. Your friend asks if you're still going to the beach.", "q": "prûngníi fǒn jà dtòk, yang jà bpai talee mǎi?", "a": "tʉ̌ng fǒn dtòk, chán gɔ̂ɔ jà bpai"},
+    {"ctx": "😴 You came to class although you were exhausted. Tell the teacher.", "q": "", "a": "táng-táng tîi nʉ̀ai mâak, chán gɔ̂ɔ maa rian"},
+    {"ctx": "📸 Everyone is standing around. Suggest taking a photo together.", "q": "", "a": "maa tàai rûup gan tə̀"},
+    {"ctx": "💸 What would you still do even if you had no money?", "q": "tʉ̌ng mâi mii ngən, kun gɔ̂ɔ jà tam arai?", "a": "(example) tʉ̌ng mâi mii ngən, chán gɔ̂ɔ jà bpai talee"}
+  ]
+}

@@ -44,7 +44,15 @@
     ["rao nát gan [tîinǎi]?", "เรานัดกันที่ไหน", "Where are we meeting?"],
     ["bpòkgadtì chán tam ngaan [wan tammadaa]", "ปกติฉันทำงานวันธรรมดา", "I usually work on weekdays."],
     ["[prûngníi] chán mâi bpai rian", "พรุ่งนี้ฉันไม่ไปเรียน", "Tomorrow I'm not going to class."],
-    ["bpòkgadtì kun rian paasǎa tai dtɔɔn nǎi, dtângdtɛ̀ɛ gìi moong tʉ̌ng gìi moong?", "ปกติคุณเรียนภาษาไทยตอนไหน ตั้งแต่กี่โมงถึงกี่โมง", "When do you usually study Thai, from what time to what time?"]
+    ["bpòkgadtì kun rian paasǎa tai dtɔɔn nǎi, dtângdtɛ̀ɛ gìi moong tʉ̌ng gìi moong?", "ปกติคุณเรียนภาษาไทยตอนไหน ตั้งแต่กี่โมงถึงกี่โมง", "When do you usually study Thai, from what time to what time?"],
+    ["wan [sǎo] chán bpai dtalàat gàp pʉ̂an", "วันเสาร์ฉันไปตลาดกับเพื่อน", "On Saturday I go to the market with friends."],
+    ["prûngníi bpen wan [angkaan]", "พรุ่งนี้เป็นวันอังคาร", "Tomorrow is Tuesday."],
+    ["káo tam ngaan túk wan, [yók wén] wan aatít", "เขาทำงานทุกวัน ยกเว้นวันอาทิตย์", "He works every day except Sunday."],
+    ["mʉ̂awaan bpen wan [jan], wanníi bpen wan angkaan", "เมื่อวานเป็นวันจันทร์ วันนี้เป็นวันอังคาร", "Yesterday was Monday, today is Tuesday."],
+    ["wan [aatít] chán nɔɔn táng wan", "วันอาทิตย์ฉันนอนทั้งวัน", "On Sunday I sleep all day."],
+    ["pʉ̂an jà maa hǎa chán [wan pút] nâa", "เพื่อนจะมาหาฉันวันพุธหน้า", "My friend is coming to see me next Wednesday."],
+    ["[túk wan] chán gin gaafɛɛ dtɔɔn cháao", "ทุกวันฉันกินกาแฟตอนเช้า", "Every day I have coffee in the morning."],
+    ["chán yùu grungtêep dtângdtɛ̀ɛ [bpii tîilɛ́ɛo]", "ฉันอยู่กรุงเทพตั้งแต่ปีที่แล้ว", "I've lived in Bangkok since last year."]
   ],
   "qa": [
     {"ctx": "📅 Today is Wednesday.", "q": "wanníi bpen wan arai?", "a": "wanníi bpen wan pút"},
