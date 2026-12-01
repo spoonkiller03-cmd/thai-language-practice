@@ -1,0 +1,91 @@
+{
+  "levels": [
+    {
+      "id": "r1",
+      "title": "C1 consonants, long vowels, live finals",
+      "letters": "ง ม น ร ล ย ว · -า -อ -ี -ู · finals -ง -ม -น -ร/-ล (= n) -ย (= i) -ว (= o/u)",
+      "notes": ["There are 44 consonants (payanchaná), sorted into classes. Class C1 words with a long vowel and no tone mark have a mid tone.", "Vowels can be long (yaao), short (sân) or special (pisèet). Thai has 5 tones (5 sǐang).", "Final consonants that end a syllable smoothly are 'live' (dtua sagòt): -ง ng, -ม m, -น n, -ร and -ล sound like n, -ย sounds like i, -ว sounds like o/u.", "There are no spaces between words in Thai: you have to find where each syllable starts and stops."],
+      "words": [
+        ["ngaa", "งา", "sesame seeds"], ["maa", "มา", "to come"], ["naa", "นา", "rice field"], ["raa", "รา", "mould"],
+        ["laa", "ลา", "donkey; to take leave"], ["yaa", "ยา", "medicine"], ["ngɔɔ", "งอ", "to bend"], ["rɔɔ", "รอ", "to wait"],
+        ["mii", "มี", "to have, there is"], ["nguu", "งู", "snake"], ["ruu", "รู", "hole"], ["waang", "วาง", "to put (something) down"],
+        ["mɔɔng", "มอง", "to look, to peer"], ["lɔɔng", "ลอง", "to try"], ["yaam", "ยาม", "security guard"], ["ngaan", "งาน", "job, work; event"],
+        ["naan", "นาน", "long (time)"], ["nɔɔn", "นอน", "to sleep"], ["naai", "นาย", "boss, Mr."], ["laai", "ลาย", "pattern, print"],
+        ["yaai", "ยาย", "grandma (mum's mum)"], ["lɔɔi", "ลอย", "to float"], ["laao", "ลาว", "Laos"], ["yaao", "ยาว", "long (length)"],
+        ["miinaa", "มีนา", "March"], ["raai-ngaan", "รายงาน", "report"]
+      ],
+      "phrases": [
+        ["rɔɔ yaai", "รอยาย", "Wait for grandma."], ["yaai mii yaa", "ยายมียา", "Grandma has medicine."], ["mɔɔng nguu", "มองงู", "Look at the snake."],
+        ["yaam mii ngaan", "ยามมีงาน", "The guard has work."], ["naai maa", "นายมา", "The boss is coming."], ["lɔɔng waang", "ลองวาง", "Try putting it down."]
+      ]
+    },
+    {
+      "id": "r2",
+      "title": "C2 consonants",
+      "letters": "ค ท ช ซ พ ฟ ฮ",
+      "notes": ["Class C2: ค k, ท t, ช ch, ซ s, พ p, ฟ f, ฮ h. With a long vowel or a live final and no tone mark, the tone is mid."],
+      "words": [
+        ["chaa", "ชา", "tea"], ["paa", "พา", "to take/bring (someone)"], ["kɔɔ", "คอ", "neck"], ["pɔɔ", "พอ", "enough; when (… then)"],
+        ["tiiwii", "ทีวี", "TV"], ["raakaa", "ราคา", "price"], ["naatii", "นาที", "minute"], ["chaam", "ชาม", "bowl"],
+        ["kɔm", "คอม", "computer (colloquial)"], ["taan", "ทาน", "to eat (formal, polite)"], ["chaai", "ชาย", "male"], ["sɔɔi", "ซอย", "soi, alley"],
+        ["chaao-naa", "ชาวนา", "farmer"]
+      ],
+      "phrases": [
+        ["yaai taan yaa", "ยายทานยา", "Grandma takes her medicine."], ["mii chaa pɔɔ", "มีชาพอ", "There's enough tea."], ["raakaa tiiwii", "ราคาทีวี", "the price of the TV"],
+        ["naai paa yaai maa", "นายพายายมา", "The boss brings grandma."], ["chaao-naa nɔɔn naan", "ชาวนานอนนาน", "The farmer sleeps for a long time."]
+      ]
+    },
+    {
+      "id": "r3",
+      "title": "Front vowels เ- แ- โ-",
+      "letters": "เ- ee · แ- ɛɛ · โ- oo",
+      "notes": ["เ- (ee), แ- (ɛɛ) and โ- (oo) are written BEFORE the consonant, but you say the consonant first: แมว = m + ɛɛ + o = mɛɛo."],
+      "words": [
+        ["leeo", "เลว", "bad (person)"], ["yɛɛm", "แยม", "jam"], ["hɛɛm", "แฮม", "ham"], ["tɛɛn", "แทน", "instead (of)"],
+        ["mɛɛo", "แมว", "cat"], ["pɛɛng", "แพง", "expensive"], ["rɛɛng", "แรง", "strong; strength"], ["fɛɛn", "แฟน", "boyfriend, girlfriend, partner"],
+        ["sɛɛng", "แซง", "to overtake, cut in line"], ["moong", "โมง", "o'clock"], ["loong", "โลง", "coffin"], ["yoon", "โยน", "to throw"],
+        ["roong-ngaan", "โรงงาน", "factory"], ["chɛɛmpuu", "แชมพู", "shampoo"], ["roongrɛɛm", "โรงแรม", "hotel"], ["meenuu", "เมนู", "menu"],
+        ["wooi-waai", "โวยวาย", "to make a fuss, shout angrily"], ["weelaa", "เวลา", "time; when"]
+      ],
+      "phrases": [
+        ["mɛɛo nɔɔn naan", "แมวนอนนาน", "The cat sleeps for a long time."], ["fɛɛn rɔɔ naan", "แฟนรอนาน", "My partner waits a long time."],
+        ["roongrɛɛm pɛɛng", "โรงแรมแพง", "The hotel is expensive."], ["chaa pɛɛng", "ชาแพง", "The tea is expensive."], ["fɛɛn leeo", "แฟนเลว", "a bad partner"]
+      ]
+    },
+    {
+      "id": "r4",
+      "title": "Class B consonants",
+      "letters": "ก จ ด ต บ ป อ",
+      "notes": ["Class B: ก g, จ j, ด d, ต dt, บ b, ป bp, อ (silent, holds a vowel). With a long vowel or a live final and no tone mark, the tone is mid.", "การ + verb = noun: นอน (nɔɔn, to sleep) → การนอน (gaan nɔɔn, sleeping).", "โดน (doon) = tùuk: the passive voice. ยามตีงู → งูโดนยามตี."],
+      "words": [
+        ["dtaa", "ตา", "eye; grandpa (mum's dad)"], ["dii", "ดี", "good"], ["dtii", "ตี", "to hit"], ["duu", "ดู", "to watch, look at"],
+        ["bpuu", "ปู", "crab"], ["goong", "โกง", "to cheat"], ["jɔɔng", "จอง", "to book, reserve"], ["dɛɛng", "แดง", "red"],
+        ["eeng", "เอง", "by oneself"], ["geem", "เกม", "game"], ["jaam", "จาม", "to sneeze"], ["gaan", "การ", "(+ verb) makes a noun"],
+        ["goon", "โกน", "to shave"], ["jaan", "จาน", "plate"], ["jiin", "จีน", "China"], ["joon", "โจร", "robber"],
+        ["doon", "โดน", "to get … (passive)"], ["bɔɔn", "บอล", "ball"], ["dtɔɔn", "ตอน", "at (a time), when"], ["bpiin", "ปีน", "to climb"],
+        ["dtaai", "ตาย", "to die"], ["aai", "อาย", "shy, embarrassed"], ["gaao", "กาว", "glue"], ["daao", "ดาว", "star"],
+        ["eeo", "เอว", "waist"], ["gaafɛɛ", "กาแฟ", "coffee"], ["duulɛɛ", "ดูแล", "to take care of"], ["gaanggeeng", "กางเกง", "trousers"],
+        ["dtɛɛngmoo", "แตงโม", "watermelon"], ["baangtii", "บางที", "sometimes"], ["aagaan", "อาการ", "symptom"]
+      ],
+      "phrases": [
+        ["duu tiiwii", "ดูทีวี", "watch TV"], ["yaai duulɛɛ mɛɛo", "ยายดูแลแมว", "Grandma takes care of the cat."], ["dtaa jaam", "ตาจาม", "Grandpa sneezes."],
+        ["jɔɔng roongrɛɛm", "จองโรงแรม", "book a hotel"], ["joon doon dtii", "โจรโดนตี", "The robber got hit."], ["gaafɛɛ dii", "กาแฟดี", "good coffee"]
+      ]
+    },
+    {
+      "id": "r5",
+      "title": "Special vowels -ำ ไ- ใ-",
+      "letters": "-ำ am · ไ- ai (máai malaai) · ใ- ai (máai múan)",
+      "notes": ["These special vowels are short and need no final consonant (mâi kian dtua sagòt).", "ไ- and ใ- both sound ai. Only 20 Thai words use ใ-; for now: ใน (in), ใจ (heart), ใบ (classifier; leaf), ใย (web, fibre), ใด (which, any; formal = nǎi).", "In ไทย (Thai) the final ย is silent."],
+      "words": [
+        ["tam", "ทำ", "to do, make"], ["ram", "รำ", "to dance (Thai style)"], ["dtam", "ตำ", "to pound"], ["jam", "จำ", "to remember"],
+        ["fai", "ไฟ", "fire; light"], ["ai", "ไอ", "to cough"], ["nai", "ใน", "in"], ["jai", "ใจ", "heart"],
+        ["bai", "ใบ", "classifier (flat things); leaf"], ["tai", "ไทย", "Thai"], ["bpai", "ไป", "to go"], ["tammai", "ทำไม", "why?"]
+      ],
+      "phrases": [
+        ["bpai tam ngaan", "ไปทำงาน", "go to work"], ["yaai jai dii", "ยายใจดี", "Grandma is kind."], ["tammai maa?", "ทำไมมา", "Why did you come?"],
+        ["mɛɛo nai roongrɛɛm", "แมวในโรงแรม", "a cat in the hotel"], ["fɛɛn tam gaafɛɛ", "แฟนทำกาแฟ", "My partner makes coffee."]
+      ]
+    }
+  ]
+}

@@ -162,3 +162,13 @@ select { font: inherit; padding: 8px; border-radius: 10px; border: 1px solid var
 .songline details { margin-top: 8px; }
 .songline summary { cursor: pointer; color: var(--accent); font-size: 0.95rem; }
 a.button { display: block; text-align: center; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); text-decoration: none; font-weight: 500; }
+
+/* words Val can read, shown in Thai inside romanized text */
+.tw { font-family: "Noto Sans Thai", "Thonburi", "Leelawadee UI", system-ui, sans-serif; color: var(--accent, #1d6b52); }
+.tw.tap { cursor: pointer; border-bottom: 1px dotted currentColor; }
+.tw .twr { display: none; font-size: 0.75em; margin-left: 3px; color: var(--muted, #777); font-family: inherit; }
+.tw.open .twr { display: inline; }
+.choices button .tw { color: inherit; }
+.readword { font-size: 3rem; }
+details.lesson-words { margin: 10px 0; }
+details.lesson-words summary { font-weight: 600; cursor: pointer; padding: 6px 0; }

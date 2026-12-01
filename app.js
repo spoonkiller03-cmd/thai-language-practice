@@ -3,7 +3,7 @@
    Content lives in data/lessons/*.json (listed in data/index.json).
    Progress is stored on this device only (localStorage) and can be exported. */
 
-const APP_VERSION = '1.4.0';
+const APP_VERSION = '1.5.0';
 const STORE_KEY = 'thai-practice.v1';
 const DAY = 86400000;
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60]; // days, by box
@@ -12,10 +12,14 @@ const app = document.getElementById('app');
 let LESSONS = [];
 let CARDS = [];
 let SONGS = [];
+let READ = [];   // reading levels (data/reading.json)
+let RCARDS = []; // Writing section cards, kept out of the grammar review
+const READ_KINDS = new Set(['rMean', 'rSound', 'rPhrase']);
+let RMAP = new Map(); // romanized word -> Thai, for words Val can read
 
 /* ---------- state ---------- */
 function defaultState() {
-  return { cards: {}, day: '', newCount: 0, settings: { newPerDay: 12, sessionSize: 20, rate: 0.85, off: {} } };
+  return { cards: {}, day: '', newCount: 0, readNew: 0, settings: { newPerDay: 12, sessionSize: 20, rate: 0.85, off: {}, mixScript: true } };
 }
 function loadState() {
   try {
@@ -31,7 +35,7 @@ function loadState() {
 let S = loadState();
 function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
 function todayStr() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
-function rollDay() { const t = todayStr(); if (S.day !== t) { S.day = t; S.newCount = 0; save(); } }
+function rollDay() { const t = todayStr(); if (S.day !== t) { S.day = t; S.newCount = 0; S.readNew = 0; save(); } }
 
 /* ---------- helpers ---------- */
 function h(tag, attrs, ...kids) {
@@ -52,6 +56,22 @@ const rand = (n) => Math.floor(Math.random() * n);
 const pick = (arr) => arr[rand(arr.length)];
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const plain = (r) => r.replace(/[\[\]]/g, '');
+/* Words Val has learned to read are shown in Thai script inside romanized text.
+   Whole words only (so learning นา never changes nâa or naalíkaa). Tap a Thai word to see its romanization. */
+function mix(text, tappable = true) {
+  if (text == null) return text;
+  text = String(text);
+  if (!S.settings.mixScript || !RMAP.size) return text;
+  const parts = text.normalize('NFC').split(/([\p{L}\p{M}]+)/u);
+  if (!parts.some((w, i) => i % 2 && RMAP.has(w.toLowerCase()))) return text;
+  return parts.map((w, i) => {
+    const m = i % 2 ? RMAP.get(w.toLowerCase()) : null;
+    if (!m) return w;
+    if (!tappable) return h('span', { class: 'tw' }, m.th);
+    const el = h('span', { class: 'tw tap', title: w, onclick: (e) => { e.stopPropagation(); el.classList.toggle('open'); } }, m.th, h('span', { class: 'twr' }, w));
+    return el;
+  });
+}
 function show(...nodes) { app.replaceChildren(...nodes.filter(Boolean)); window.scrollTo(0, 0); }
 
 /* ---------- answer checking ---------- */
@@ -102,6 +122,21 @@ async function loadData() {
     const si = await (await fetch('data/songs/index.json', { cache: 'no-cache' })).json();
     SONGS = await Promise.all(si.songs.map((f) => fetch('data/songs/' + f, { cache: 'no-cache' }).then((r) => r.json())));
   } catch (e) { SONGS = []; }
+  try {
+    READ = (await (await fetch('data/reading.json', { cache: 'no-cache' })).json()).levels || [];
+  } catch (e) { READ = []; }
+  buildReading();
+}
+function buildReading() {
+  RMAP = new Map(); RCARDS = [];
+  for (const L of READ) {
+    for (const [r, th, en] of L.words || []) {
+      if (!/[\s-]/.test(r)) RMAP.set(r.normalize('NFC').toLowerCase(), { th, r, en });
+      RCARDS.push({ id: 'rm:' + th, kind: 'rMean', lesson: L.id, r, th, en });
+      RCARDS.push({ id: 'rs:' + th, kind: 'rSound', lesson: L.id, r, th, en });
+    }
+    for (const [r, th, en] of L.phrases || []) RCARDS.push({ id: 'rp:' + th, kind: 'rPhrase', lesson: L.id, r, th, en });
+  }
 }
 function buildCards() {
   CARDS = [];
@@ -134,7 +169,7 @@ function grade(item, result) {
   if (!item || !item.id || item.gen) return;
   const now = Date.now();
   let st = S.cards[item.id];
-  if (!st) { st = { b: 0, due: now }; S.newCount++; }
+  if (!st) { st = { b: 0, due: now }; if (!READ_KINDS.has(item.kind)) S.newCount++; }
   if (result === 'right') { st.b = Math.min(st.b + 1, INTERVALS.length - 1); st.due = now + INTERVALS[st.b] * DAY - 3600000; }
   else if (result === 'almost') { st.b = Math.max(1, st.b); st.due = now + DAY - 3600000; }
   else { st.b = 1; st.due = now + 10 * 60000; }
@@ -326,7 +361,7 @@ function feedback(res, shownAnswer, extra) {
 function reveal(item) {
   const full = item.r ? plain(item.r) : null;
   return h('div', { class: 'reveal' },
-    full && item.kind !== 'vocabProd' ? h('div', null, h('strong', null, full)) : null,
+    full && item.kind !== 'vocabProd' ? h('div', null, h('strong', null, READ_KINDS.has(item.kind) ? full : mix(full))) : null,
     item.th ? h('div', { class: 'thai' }, item.th) : null,
     item.en ? h('div', { class: 'hint' }, item.en) : null,
     audioRow(item.th));
@@ -343,7 +378,7 @@ function mcCard(item, done) {
     kindLabel = 'What does it mean?';
     const pool = CARDS.filter((c) => c.kind === 'vocabRec' && c.en !== item.en);
     options = choices(item.en, lessonFirst(item, pool).map((c) => c.en)); correct = item.en;
-    prompt = [h('div', { class: 'prompt huge' }, item.r), audioRow(item.th)];
+    prompt = [h('div', { class: 'prompt huge' }, mix(item.r)), audioRow(item.th)];
   } else if (item.kind === 'vocabProd') {
     kindLabel = 'How do you say it in Thai?';
     const pool = CARDS.filter((c) => c.kind === 'vocabProd' && c.r !== item.r);
@@ -358,29 +393,36 @@ function mcCard(item, done) {
     options = choices(item.target, near.concat(far)); correct = item.target;
     const parts = item.r.split(/\[[^\]]+\]/);
     // the English meaning is always shown: with options, it's what rules out words that would also fit grammatically
-    prompt = [h('div', { class: 'prompt' }, parts[0], h('span', { class: 'blank' }, ' '), parts[1] || ''), h('div', { class: 'hint' }, item.en)];
+    prompt = [h('div', { class: 'prompt' }, mix(parts[0]), h('span', { class: 'blank' }, ' '), mix(parts[1] || '')), h('div', { class: 'hint' }, item.en)];
   } else if (item.kind === 'listen') {
     kindLabel = 'Listen · what does it mean?';
     const same = CARDS.filter((c) => c.kind === 'listen' && c.en !== item.en);
     options = choices(item.en, lessonFirst(item, same).map((c) => c.en)); correct = item.en;
-    prompt = canSpeak() ? [h('div', { class: 'prompt huge' }, '🎧'), audioRow(item.th)] : [h('div', { class: 'prompt' }, item.r), h('p', { class: 'hint' }, 'No speech on this device; reading instead.')];
+    prompt = canSpeak() ? [h('div', { class: 'prompt huge' }, '🎧'), audioRow(item.th)] : [h('div', { class: 'prompt' }, mix(item.r)), h('p', { class: 'hint' }, 'No speech on this device; reading instead.')];
     setTimeout(() => speak(item.th), 250);
   } else if (item.kind === 'recall') {
     kindLabel = 'Which picture matches?';
     const pool = CARDS.filter((c) => c.kind === 'recall' && c.emo !== item.emo);
     options = choices(item.emo, lessonFirst(item, pool).map((c) => c.emo)); correct = item.emo;
-    prompt = [h('div', { class: 'prompt' }, item.r), audioRow(item.th)];
+    prompt = [h('div', { class: 'prompt' }, mix(item.r)), audioRow(item.th)];
   } else if (item.kind === 'qa') {
     kindLabel = 'Real situation · what do you say?';
     const pool = CARDS.filter((c) => c.kind === 'qa' && c.a !== item.a && !isOpenQa(c));
     options = choices(item.a, lessonFirst(item, pool).map((c) => c.a)); correct = item.a;
-    prompt = [h('div', { class: 'ctx' }, item.ctx), item.q ? h('div', { class: 'prompt' }, item.q) : null];
+    prompt = [h('div', { class: 'ctx' }, item.ctx), item.q ? h('div', { class: 'prompt' }, mix(item.q)) : null];
     showReveal = false;
+  } else if (item.kind === 'rMean' || item.kind === 'rSound' || item.kind === 'rPhrase') {
+    const sound = item.kind === 'rSound';
+    kindLabel = sound ? 'Read it · how does it sound?' : 'Read it · what does it mean?';
+    const pool = RCARDS.filter((c) => c.kind === item.kind && c.th !== item.th);
+    const key = sound ? 'r' : 'en';
+    options = choices(item[key], lessonFirst(item, pool).map((c) => c[key])); correct = item[key];
+    prompt = [h('div', { class: 'prompt huge thai readword' }, item.th)];
   } else { // generator
     kindLabel = item.label; options = item.options; correct = item.correct;
     prompt = [item.ctx ? h('div', { class: 'ctx' }, item.ctx) : null,
       item.big ? h('div', { class: 'prompt huge clock' }, item.big) : null,
-      item.q ? h('div', { class: 'prompt' }, item.q) : null,
+      item.q ? h('div', { class: 'prompt' }, mix(item.q)) : null,
       item.note ? h('div', { class: 'hint' }, item.note) : null,
       item.kind === 'mc' && !item.ctx ? audioRow(item.th) : null];
     showReveal = !!(item.th && item.ctx);
@@ -389,19 +431,22 @@ function mcCard(item, done) {
   const out = h('div');
   const box = h('div', { class: 'choices' + (item.kind === 'recall' ? ' emoji' : '') });
   let answered = false;
+  // which option lists are romanized Thai (and so can show the words Val can read)
+  const romOpts = ['vocabProd', 'cloze', 'qa'].includes(item.kind) || (item.gen && item.gen !== 'meaning');
   for (const o of options) {
     box.append(h('button', {
       onclick: (e) => {
         if (answered) return; answered = true;
         const ok = o === correct;
         e.currentTarget.classList.add(ok ? 'correct' : 'wrong');
-        [...box.children].forEach((b) => { b.disabled = true; if (b.textContent === correct) b.classList.add('correct'); });
+        [...box.children].forEach((b) => { b.disabled = true; if (b.dataset.v === correct) b.classList.add('correct'); });
         if (ok && revealItem.th) speak(revealItem.th);
-        out.replaceChildren(...[feedback(ok ? 'right' : 'wrong', correct), showReveal ? reveal(revealItem) : null,
+        out.replaceChildren(...[feedback(ok ? 'right' : 'wrong', romOpts ? h('span', null, mix(correct, false)) : correct), showReveal ? reveal(revealItem) : null,
           h('div', { class: 'row', style: 'margin-top:12px' }, h('button', { class: 'primary', onclick: () => done(ok ? 'right' : 'wrong') }, 'Next'))].filter(Boolean));
         out.querySelector('.primary').focus();
       },
-    }, o));
+      'data-v': o,
+    }, romOpts ? mix(o, false) : o));
   }
   return h('div', { class: 'card' }, h('div', { class: 'kind' }, kindLabel), prompt, box, out);
 }
@@ -412,12 +457,12 @@ function openQaCard(item, done) {
   const out = h('div');
   const actions = h('div', { class: 'row' });
   function showAnswer() {
-    out.replaceChildren(h('div', { class: 'fb right' }, h('div', { class: 'head' }, 'One possible answer'), h('div', { class: 'ans' }, item.a.replace(/\(example\)\s*/i, ''))));
+    out.replaceChildren(h('div', { class: 'fb right' }, h('div', { class: 'head' }, 'One possible answer'), h('div', { class: 'ans' }, mix(item.a.replace(/\(example\)\s*/i, '')))));
     actions.replaceChildren(h('button', { onclick: () => done('wrong') }, 'Again'), h('button', { class: 'primary', onclick: () => done('right') }, 'I could say it'));
   }
   actions.append(h('button', { class: 'primary', onclick: showAnswer }, 'Show an answer'));
   return h('div', { class: 'card' }, h('div', { class: 'kind' }, 'Your answer · say it in your head'),
-    h('div', { class: 'ctx' }, item.ctx), item.q ? h('div', { class: 'prompt' }, item.q) : null,
+    h('div', { class: 'ctx' }, item.ctx), item.q ? h('div', { class: 'prompt' }, mix(item.q)) : null,
     h('p', { class: 'hint' }, 'There is no single right answer here. Think of yours in Thai, then compare.'), actions, out);
 }
 
@@ -480,7 +525,7 @@ function home() {
       tile('🕰️', 'Time & numbers', 'Endless random questions', numbersStart),
       tile('💬', 'Situations', 'What would you say?', situationsStart),
       tile('🔢', 'Classifiers', 'Endless counting drill', classifiersStart),
-      tile('⌨️', 'Typing in Thai', 'Unlocks in December', () => lockedScreen('Typing in Thai', 'This section opens when you start learning to write (December). Send your writing lessons as you go and they will be added level by level, using only letters you have learned.'), true),
+      tile('✍️', 'Writing', READ.length ? RMAP.size + ' words you can read · ' + readingCounts().todo + ' to practise' : 'Coming soon', writingScreen),
       tile('🎵', 'Songs', SONGS.length ? SONGS.length + (SONGS.length === 1 ? ' song' : ' songs') + ' · learn with music' : 'Coming soon', songsScreen)),
     h('div', { class: 'row', style: 'margin-top:16px' }, h('button', { onclick: settingsScreen }, '⚙️ Settings & backup')),
     h('p', { class: 'small muted center', style: 'margin-top:16px' }, 'Progress is saved on this device only. v' + APP_VERSION));
@@ -625,6 +670,47 @@ function songScreen(sg) {
   }).catch(() => { frame.hidden = true; fallback.hidden = false; });
 }
 
+/* ---------- writing (reading Thai script) ---------- */
+const READ_NEW_PER_DAY = 10;
+function readingCounts() {
+  rollDay();
+  const due = RCARDS.filter(isDue).length;
+  const unseen = RCARDS.filter((c) => !S.cards[c.id]).length;
+  const newLeft = Math.min(unseen, Math.max(0, READ_NEW_PER_DAY - (S.readNew || 0)));
+  return { due, newLeft, unseen, todo: due + newLeft };
+}
+function readingItems() {
+  const { newLeft } = readingCounts();
+  const due = shuffle(RCARDS.filter(isDue)).slice(0, 20);
+  // new cards in book order: meaning before sound, words before phrases of the same level
+  const fresh = RCARDS.filter((c) => !S.cards[c.id]).slice(0, Math.max(0, Math.min(newLeft, 20 - due.length)));
+  let items = shuffle(due.concat(fresh));
+  if (!items.length) items = shuffle(RCARDS.filter((c) => S.cards[c.id])).slice(0, 15);
+  return { items, fresh: fresh.length };
+}
+function writingScreen() {
+  if (!READ.length) return lockedScreen('Writing', 'Your writing lessons will appear here.');
+  const c = readingCounts();
+  show(topbar('Writing'),
+    h('div', { class: 'hero' },
+      h('div', { class: 'big' }, c.todo ? c.todo + ' to practise' : 'All caught up'),
+      h('div', { class: 'muted' }, c.due + ' due · ' + c.newLeft + ' new today · separate from your grammar review'),
+      h('div', { class: 'stack', style: 'margin-top:12px' },
+        h('button', { class: 'primary', onclick: () => {
+          const { items, fresh } = readingItems();
+          S.readNew = (S.readNew || 0) + fresh; save();
+          runSession('Reading', items);
+        } }, c.todo ? 'Start reading practice' : 'Practise anyway'))),
+    h('p', { class: 'small muted' }, 'Every word here also shows up in Thai script on your grammar cards. Tap a Thai word there to see its romanization. You can turn this off in Settings.'),
+    ...READ.map((L) => h('details', { class: 'lesson-words' },
+      h('summary', null, L.title + ' · ' + L.words.length + ' words'),
+      h('p', { class: 'thai' }, L.letters),
+      h('ul', { class: 'notes' }, (L.notes || []).map((n) => h('li', null, n))),
+      h('table', { class: 'vocab' }, h('tbody', null, L.words.concat(L.phrases || []).map(([r, th, en]) =>
+        h('tr', { onclick: () => speak(th) }, h('td', { class: 'thai' }, th), h('td', null, r), h('td', null, en))))))),
+    h('p', { class: 'small muted', style: 'margin-top:16px' }, 'Typing on a Thai keyboard can be added here later.'));
+}
+
 function settingsScreen() {
   const sel = (key, vals, fmt) => {
     const s = h('select', { onchange: (e) => { S.settings[key] = Number(e.target.value); save(); } }, vals.map((v) => h('option', { value: v }, fmt ? fmt(v) : v)));
@@ -639,6 +725,8 @@ function settingsScreen() {
     h('div', { class: 'field' }, h('span', null, 'New cards per day'), sel('newPerDay', [5, 8, 12, 16, 20, 30])),
     h('div', { class: 'field' }, h('span', null, 'Cards per session'), sel('sessionSize', [10, 15, 20, 30, 40])),
     h('div', { class: 'field' }, h('span', null, 'Voice speed'), sel('rate', [0.6, 0.75, 0.85, 1], (v) => v + '×')),
+    h('label', { class: 'field' }, h('span', null, 'Show words I can read in Thai script'),
+      h('input', { type: 'checkbox', checked: S.settings.mixScript, onchange: (e) => { S.settings.mixScript = e.target.checked; save(); } })),
     h('p', { class: 'small muted' }, voiceInfo),
     canSpeak() ? h('button', { onclick: () => speak('สวัสดีค่ะ วันนี้เป็นวันศุกร์') }, '🔊 Test the voice') : null,
     h('h2', null, 'Backup'),

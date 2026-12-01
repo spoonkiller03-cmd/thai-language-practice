@@ -13,6 +13,10 @@ A static PWA (no build step) hosted on GitHub Pages from `main`. The owner sends
 - `app.js`: the app. `GENERATORS` makes random, endless items (time, duration, day, date, month, year, ordinal, meaning, classifier). A lesson turns a generator on by listing it in `generators`.
 - Every card is multiple choice (the owner asked for no typing, 2026-11-15). Wrong options come from the same lesson first, then other lessons, so keep bracketed cloze targets varied within a lesson. Cloze cards always show the English meaning, so a distractor that fits grammatically is ruled out by the meaning. A generator item lists wrong answers in `distract` (best ones first) and `makeGen` turns it into options. `qa` answers containing "(example)" are open questions: the app shows them as think-then-compare cards, not options.
 - `data/songs/index.json` lists song files in `data/songs/`. A song is a study page (not quiz cards): `id, title, artist, year, youtube` (video id), `lyricsUrl`, `about`, `lines[{r, th, en, note}]` (6-8 SHORT key excerpts only, in class romanization, Claude's own translations), `words[[rom, thai, english]]`, `notes[]`. Never store full lyrics. The owner sets line timestamps on their device (⏱ button).
+- `data/reading.json`: the Writing section (script course, started 2026-11-26). `levels[{id, title, letters, notes[], words[[rom, thai, english]], phrases[[rom, thai, english]]}]`, one level per book unit. Add a level per writing batch, in book order.
+  - `words` = words the owner can READ: the ones underlined/annotated in the writing book, the "Remember these words" tables and the board picture words. Not every syllable from the reading drills.
+  - Every single-token word (no space or hyphen) is also swapped into Thai script inside romanized text across the grammar cards (prompts, rom options, answers), whole words only, tap to show the romanization (Settings toggle). So its `rom` must match the grammar lessons' spelling exactly; check with grep before adding. Watch homographs: a rom that means something else elsewhere would get the wrong Thai.
+  - Reading cards (meaning, sound, phrases) have their own daily review (10 new/day) and never count toward the grammar new-card limit. `phrases` are Claude's own short combinations of known words, not book lines.
 - `sw.js`: network-first cache. Bump `CACHE` only if the cached shell needs a hard reset.
 
 ## Romanization (match the class exactly: Duke Language School, Journey 2)
@@ -29,5 +33,5 @@ A static PWA (no build step) hosted on GitHub Pages from `main`. The owner sends
 - Use corrected answers (the teacher's red corrections), never the owner's mistakes.
 - Keep personal details (names, school name, photos) out of this public repo.
 - Thai script is needed for listening (device text-to-speech reads Thai script, not romanization).
-- Writing/typing section: locked until the owner starts script lessons (Dec 2026). When it opens, only quiz words made of letters already taught.
+- Writing section: reading cards + mixed script (see data/reading.json). Only quiz words the owner has learned. Typing on a Thai keyboard may come later.
 - Songs: never store full copyrighted lyrics. Store title, artist, link, and cards for individual words and short phrases only.
