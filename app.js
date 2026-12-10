@@ -3,7 +3,7 @@
    Content lives in data/lessons/*.json (listed in data/index.json).
    Progress is stored on this device only (localStorage) and can be exported. */
 
-const APP_VERSION = '1.5.0';
+const APP_VERSION = '1.6.0';
 const STORE_KEY = 'thai-practice.v1';
 const DAY = 86400000;
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60]; // days, by box
@@ -14,7 +14,9 @@ let CARDS = [];
 let SONGS = [];
 let READ = [];   // reading levels (data/reading.json)
 let RCARDS = []; // Writing section cards, kept out of the grammar review
-const READ_KINDS = new Set(['rMean', 'rSound', 'rPhrase']);
+const READ_KINDS = new Set(['rMean', 'rSound', 'rPhrase', 'lName', 'lPic', 'lClass', 'lSpell', 'tLive', 'tTone', 'tFinal']);
+let LETTERS = []; // [letter, class, name rom, name Thai, emoji, picture meaning]
+let LMAP = new Map();
 let RMAP = new Map(); // romanized word -> Thai, for words Val can read
 
 /* ---------- state ---------- */
@@ -35,7 +37,7 @@ function loadState() {
 let S = loadState();
 function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
 function todayStr() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
-function rollDay() { const t = todayStr(); if (S.day !== t) { S.day = t; S.newCount = 0; S.readNew = 0; save(); } }
+function rollDay() { const t = todayStr(); if (S.day !== t) { S.day = t; S.newCount = 0; S.readNew = 0; S.readNewD = {}; save(); } }
 
 /* ---------- helpers ---------- */
 function h(tag, attrs, ...kids) {
@@ -123,20 +125,67 @@ async function loadData() {
     SONGS = await Promise.all(si.songs.map((f) => fetch('data/songs/' + f, { cache: 'no-cache' }).then((r) => r.json())));
   } catch (e) { SONGS = []; }
   try {
-    READ = (await (await fetch('data/reading.json', { cache: 'no-cache' })).json()).levels || [];
-  } catch (e) { READ = []; }
+    READ_EXTRA = await (await fetch('data/reading.json', { cache: 'no-cache' })).json();
+    READ = READ_EXTRA.levels || []; LETTERS = READ_EXTRA.letters || [];
+  } catch (e) { READ = []; LETTERS = []; READ_EXTRA = {}; }
   buildReading();
 }
 function buildReading() {
   RMAP = new Map(); RCARDS = [];
   for (const L of READ) {
-    for (const [r, th, en] of L.words || []) {
-      if (!/[\s-]/.test(r)) RMAP.set(r.normalize('NFC').toLowerCase(), { th, r, en });
-      RCARDS.push({ id: 'rm:' + th, kind: 'rMean', lesson: L.id, r, th, en });
-      RCARDS.push({ id: 'rs:' + th, kind: 'rSound', lesson: L.id, r, th, en });
+    for (const [r, th, en, flag] of L.words || []) {
+      // 'nomix' = a romanization that means something else in the grammar lessons (e.g. bin = fly / bill)
+      if (!/[\s-]/.test(r) && flag !== 'nomix') RMAP.set(r.normalize('NFC').toLowerCase(), { th, r, en });
+      RCARDS.push({ id: 'rm:' + th, kind: 'rMean', deck: 'words', lesson: L.id, r, th, en });
+      RCARDS.push({ id: 'rs:' + th, kind: 'rSound', deck: 'words', lesson: L.id, r, th, en });
     }
-    for (const [r, th, en] of L.phrases || []) RCARDS.push({ id: 'rp:' + th, kind: 'rPhrase', lesson: L.id, r, th, en });
+    for (const [r, th, en] of L.phrases || []) RCARDS.push({ id: 'rp:' + th, kind: 'rPhrase', deck: 'words', lesson: L.id, r, th, en });
   }
+  // letters: name, picture and class of every consonant, in book order (common ones first)
+  LMAP = new Map(LETTERS.map((l) => [l[0], l]));
+  const spell = (READ_EXTRA.spell || []).map(([th, r, en]) => ({ id: 'ls:' + th, kind: 'lSpell', deck: 'letters', lesson: 'spell', th, r, en }));
+  LETTERS.forEach(([ch, cls, name, nameTh, emo, pic], i) => {
+    const base = { deck: 'letters', lesson: cls, ch, cls, name, nameTh, emo, pic };
+    RCARDS.push({ id: 'ln:' + ch, kind: 'lName', ...base }, { id: 'lp:' + ch, kind: 'lPic', ...base }, { id: 'lc:' + ch, kind: 'lClass', ...base });
+    if (i === 27) RCARDS.push(...spell.splice(0, 15)); // after the 28 common letters: worksheet words
+  });
+  RCARDS.push(...spell);
+  // tone rules: live/dead, final sound, tone
+  for (const [th, r, en, fin, v] of READ_EXTRA.tones || []) {
+    const t = toneRule(th, fin, v);
+    if (!t) continue;
+    const base = { deck: 'tones', lesson: t.cls, th, r, en, fin, v, ...t };
+    RCARDS.push({ id: 'tl:' + th, kind: 'tLive', ...base }, { id: 'tt:' + th, kind: 'tTone', ...base });
+    if (fin) RCARDS.push({ id: 'tf:' + th, kind: 'tFinal', ...base });
+  }
+}
+let READ_EXTRA = {};
+const CLASS_NAME = { C1: 'Class C1', C2: 'Class C2', B: 'Class B', A: 'Class A' };
+const FINAL_NAME = { k: '-k', t: '-t', p: '-p', n: '-n', ng: '-ng', m: '-m', i: '-i (ย)', o: '-o/-u (ว)' };
+const TONES = ['mid', 'low (à)', 'falling (â)', 'high (á)', 'rising (ǎ)'];
+// letters that sound the same (the name is how Thais tell them apart), then letters that look alike
+const SAME_SOUND = ['ขคฆ', 'ฉชฌ', 'ซศษส', 'ญย', 'ฎด', 'ฏต', 'ฐฑฒถทธ', 'ณน', 'ผพภ', 'ฝฟ', 'ลฬ', 'หฮ'];
+const LOOK_ALIKE = ['กถภฎฏ', 'ขชซ', 'คดตศ', 'บปษ', 'พฟผฝ', 'มนหฬ', 'รธ', 'ลสศ', 'วค', 'อฮย', 'งจ', 'ทฑฒ', 'ฐฐ', 'ญณ', 'ฌณ', 'ฆม'];
+function confusable(ch) {
+  const out = [];
+  for (const g of SAME_SOUND) if (g.includes(ch)) out.push(...shuffle([...g]));
+  for (const g of LOOK_ALIKE) if (g.includes(ch)) out.push(...shuffle([...g]));
+  return out.filter((c) => c !== ch && LMAP.has(c));
+}
+// a word's tone from the rules Val has learned so far (words without tone marks only)
+function toneRule(th, fin, v) {
+  const ch = [...th].find((c) => LMAP.has(c));
+  if (!ch) return null;
+  const cls = LMAP.get(ch)[1];
+  const dead = ['k', 't', 'p'].includes(fin) || (!fin && v === 'S');
+  let tone;
+  if (cls === 'A') tone = dead ? 1 : 4;
+  else if (cls === 'B') tone = dead ? 1 : 0;
+  else tone = dead ? (v === 'S' ? 3 : 2) : 0;
+  const why1 = fin ? 'ends in ' + FINAL_NAME[fin].split(' ')[0] + (dead ? ' (k/p/t sound → dead)' : ' (live final)')
+    : v === 'S' ? 'short vowel, no final → dead' : v === 'X' ? 'special vowel → live' : 'long vowel, no final → live';
+  const why2 = ch + ' is ' + CLASS_NAME[cls] + ' · ' + (dead ? 'dead' : 'live') + (cls.startsWith('C') && dead ? (v === 'S' ? ' + short vowel' : ' + long vowel') : '') + ' → ' + TONES[tone].split(' ')[0];
+  return { cls, ch0: ch, dead, tone, explain: why1 + '. ' + why2 + '.' };
 }
 function buildCards() {
   CARDS = [];
@@ -169,7 +218,7 @@ function grade(item, result) {
   if (!item || !item.id || item.gen) return;
   const now = Date.now();
   let st = S.cards[item.id];
-  if (!st) { st = { b: 0, due: now }; if (!READ_KINDS.has(item.kind)) S.newCount++; }
+  if (!st) { st = { b: 0, due: now }; if (!item.deck) S.newCount++; }
   if (result === 'right') { st.b = Math.min(st.b + 1, INTERVALS.length - 1); st.due = now + INTERVALS[st.b] * DAY - 3600000; }
   else if (result === 'almost') { st.b = Math.max(1, st.b); st.due = now + DAY - 3600000; }
   else { st.b = 1; st.due = now + 10 * 60000; }
@@ -364,6 +413,7 @@ function reveal(item) {
     full && item.kind !== 'vocabProd' ? h('div', null, h('strong', null, READ_KINDS.has(item.kind) ? full : mix(full))) : null,
     item.th ? h('div', { class: 'thai' }, item.th) : null,
     item.en ? h('div', { class: 'hint' }, item.en) : null,
+    item.explain ? h('div', { class: 'hint' }, item.explain) : null,
     audioRow(item.th));
 }
 
@@ -373,7 +423,7 @@ function lessonFirst(item, pool) {
 }
 
 function mcCard(item, done) {
-  let options, correct, prompt, kindLabel, showReveal = true, revealItem = item;
+  let options, correct, prompt, kindLabel, showReveal = true, revealItem = item, boxClass = '', fixed = false;
   if (item.kind === 'vocabRec') {
     kindLabel = 'What does it mean?';
     const pool = CARDS.filter((c) => c.kind === 'vocabRec' && c.en !== item.en);
@@ -418,6 +468,55 @@ function mcCard(item, done) {
     const key = sound ? 'r' : 'en';
     options = choices(item[key], lessonFirst(item, pool).map((c) => c[key])); correct = item[key];
     prompt = [h('div', { class: 'prompt huge thai readword' }, item.th)];
+  } else if (item.kind === 'lName' || item.kind === 'lPic' || item.kind === 'lClass') {
+    const near = confusable(item.ch);
+    const pool = near.concat(shuffle(LETTERS.filter((l) => l[1] === item.cls).map((l) => l[0])), shuffle(LETTERS.map((l) => l[0]))).filter((c) => c !== item.ch);
+    if (item.kind === 'lName') {
+      kindLabel = 'Letter · what is its name?';
+      options = choices(item.name, pool.map((c) => LMAP.get(c)[2])); correct = item.name;
+      prompt = [h('div', { class: 'prompt huge thai readword' }, item.ch)];
+    } else if (item.kind === 'lPic') {
+      kindLabel = 'Picture · which letter is it?';
+      options = choices(item.ch, pool); correct = item.ch; boxClass = ' letters';
+      prompt = [h('div', { class: 'prompt huge' }, item.emo), h('div', { class: 'hint center' }, item.pic)];
+    } else {
+      kindLabel = 'Letter · which class?';
+      options = ['C1', 'C2', 'B', 'A'].map((c) => CLASS_NAME[c]); correct = CLASS_NAME[item.cls]; fixed = true;
+      prompt = [h('div', { class: 'prompt huge thai readword' }, item.ch)];
+    }
+    revealItem = { kind: item.kind, r: item.ch + '  ' + item.name, th: item.nameTh, en: item.emo + ' ' + item.pic + ' · ' + CLASS_NAME[item.cls] };
+  } else if (item.kind === 'lSpell') {
+    kindLabel = 'Pictures + vowels · which word?';
+    const tiles = [...item.th].map((c) => LMAP.has(c)
+      ? h('span', { class: 'ptile' }, h('span', { class: 'pe' }, LMAP.get(c)[4]), h('span', { class: 'pc' }, LMAP.get(c)[5].split(/[,(]/)[0].trim()))
+      : h('span', { class: 'ptile vowel thai' }, /[\u0e31\u0e33-\u0e3a\u0e47-\u0e4e]/.test(c) ? '◌' + c : c));
+    // wrong options: the same word spelled with a same-sound letter (that's what the picture tells apart)
+    const variants = [];
+    for (let i = 0; i < 12 && variants.length < 3; i++) {
+      const chars = [...item.th]; const idx = shuffle(chars.map((c, j) => j).filter((j) => SAME_SOUND.some((g) => g.includes(chars[j]))));
+      if (!idx.length) break;
+      const j = idx[0]; const g = SAME_SOUND.find((g) => g.includes(chars[j]));
+      chars[j] = pick([...g].filter((c) => c !== chars[j])); const w = chars.join('');
+      if (w !== item.th && !variants.includes(w)) variants.push(w);
+    }
+    const others = shuffle(RCARDS.filter((c) => c.kind === 'lSpell' && c.th !== item.th && c.th.length === item.th.length).map((c) => c.th))
+      .concat(shuffle(RCARDS.filter((c) => c.kind === 'lSpell' && c.th !== item.th).map((c) => c.th)));
+    options = choices(item.th, variants.concat(others)); correct = item.th; boxClass = ' words';
+    prompt = [h('div', { class: 'ptiles' }, tiles)];
+  } else if (item.kind === 'tLive') {
+    kindLabel = 'Live or dead syllable?';
+    options = ['Live', 'Dead']; correct = item.dead ? 'Dead' : 'Live'; fixed = true;
+    prompt = [h('div', { class: 'prompt huge thai readword' }, item.th)];
+  } else if (item.kind === 'tTone') {
+    kindLabel = 'Which tone? (no tone mark)';
+    options = TONES; correct = TONES[item.tone]; fixed = true;
+    prompt = [h('div', { class: 'prompt huge thai readword' }, item.th)];
+  } else if (item.kind === 'tFinal') {
+    kindLabel = 'What is the final sound?';
+    const dead = ['k', 't', 'p'];
+    const others = item.dead ? dead.concat(shuffle(['n', 'ng', 'm'])) : shuffle(['n', 'ng', 'm', 'i', 'o', 'k', 't']);
+    options = choices(FINAL_NAME[item.fin], others.map((f) => FINAL_NAME[f])); correct = FINAL_NAME[item.fin];
+    prompt = [h('div', { class: 'prompt huge thai readword' }, item.th)];
   } else { // generator
     kindLabel = item.label; options = item.options; correct = item.correct;
     prompt = [item.ctx ? h('div', { class: 'ctx' }, item.ctx) : null,
@@ -429,7 +528,7 @@ function mcCard(item, done) {
     revealItem = { th: item.th, en: item.en };
   }
   const out = h('div');
-  const box = h('div', { class: 'choices' + (item.kind === 'recall' ? ' emoji' : '') });
+  const box = h('div', { class: 'choices' + (item.kind === 'recall' ? ' emoji' : '') + boxClass + (fixed && options.length < 5 ? ' two' : '') });
   let answered = false;
   // which option lists are romanized Thai (and so can show the words Val can read)
   const romOpts = ['vocabProd', 'cloze', 'qa'].includes(item.kind) || (item.gen && item.gen !== 'meaning');
@@ -671,37 +770,76 @@ function songScreen(sg) {
 }
 
 /* ---------- writing (reading Thai script) ---------- */
-const READ_NEW_PER_DAY = 10;
-function readingCounts() {
+const READ_NEW_PER_DAY = 10; // per deck, and never counted with the grammar cards
+const DECKS = {
+  words: { title: 'Reading words', ico: '📖', sub: 'Read words you know · meaning and sound' },
+  letters: { title: 'Letters', ico: '🔤', sub: 'Letter names, pictures, classes, picture spelling' },
+  tones: { title: 'Tone rules', ico: '🎚️', sub: 'Live or dead, final sound, which tone' },
+};
+function readNewUsed(deck) {
+  if (!S.readNewD) S.readNewD = {};
+  return deck === 'words' ? (S.readNew || 0) : (S.readNewD[deck] || 0);
+}
+function readingCounts(deck) {
   rollDay();
-  const due = RCARDS.filter(isDue).length;
-  const unseen = RCARDS.filter((c) => !S.cards[c.id]).length;
-  const newLeft = Math.min(unseen, Math.max(0, READ_NEW_PER_DAY - (S.readNew || 0)));
+  if (!deck) return Object.keys(DECKS).map(readingCounts).reduce((a, c) => ({ due: a.due + c.due, newLeft: a.newLeft + c.newLeft, todo: a.todo + c.todo }), { due: 0, newLeft: 0, todo: 0 });
+  const cards = RCARDS.filter((c) => c.deck === deck);
+  const due = cards.filter(isDue).length;
+  const unseen = cards.filter((c) => !S.cards[c.id]).length;
+  const newLeft = Math.min(unseen, Math.max(0, READ_NEW_PER_DAY - readNewUsed(deck)));
   return { due, newLeft, unseen, todo: due + newLeft };
 }
-function readingItems() {
-  const { newLeft } = readingCounts();
-  const due = shuffle(RCARDS.filter(isDue)).slice(0, 20);
-  // new cards in book order: meaning before sound, words before phrases of the same level
-  const fresh = RCARDS.filter((c) => !S.cards[c.id]).slice(0, Math.max(0, Math.min(newLeft, 20 - due.length)));
+function readingItems(deck) {
+  const { newLeft } = readingCounts(deck);
+  const cards = RCARDS.filter((c) => c.deck === deck);
+  const due = shuffle(cards.filter(isDue)).slice(0, 20);
+  // new cards in book order
+  const fresh = cards.filter((c) => !S.cards[c.id]).slice(0, Math.max(0, Math.min(newLeft, 20 - due.length)));
   let items = shuffle(due.concat(fresh));
-  if (!items.length) items = shuffle(RCARDS.filter((c) => S.cards[c.id])).slice(0, 15);
+  if (!items.length) items = shuffle(cards.filter((c) => S.cards[c.id])).slice(0, 15);
   return { items, fresh: fresh.length };
+}
+function startDeck(deck) {
+  const { items, fresh } = readingItems(deck);
+  if (deck === 'words') S.readNew = (S.readNew || 0) + fresh;
+  else { S.readNewD = S.readNewD || {}; S.readNewD[deck] = (S.readNewD[deck] || 0) + fresh; }
+  save();
+  runSession(DECKS[deck].title, items);
 }
 function writingScreen() {
   if (!READ.length) return lockedScreen('Writing', 'Your writing lessons will appear here.');
   const c = readingCounts();
+  const deckBtn = (d) => {
+    const k = readingCounts(d);
+    return h('button', { class: 'tile', onclick: () => startDeck(d) }, h('span', { class: 'ico' }, DECKS[d].ico), h('span', { class: 'lbl' }, DECKS[d].title),
+      h('span', { class: 'sub' }, (k.todo ? k.due + ' due · ' + k.newLeft + ' new' : 'All caught up · practise anyway') + ' · ' + DECKS[d].sub));
+  };
+  const byClass = (cls) => LETTERS.filter((l) => l[1] === cls);
   show(topbar('Writing'),
     h('div', { class: 'hero' },
       h('div', { class: 'big' }, c.todo ? c.todo + ' to practise' : 'All caught up'),
-      h('div', { class: 'muted' }, c.due + ' due · ' + c.newLeft + ' new today · separate from your grammar review'),
-      h('div', { class: 'stack', style: 'margin-top:12px' },
-        h('button', { class: 'primary', onclick: () => {
-          const { items, fresh } = readingItems();
-          S.readNew = (S.readNew || 0) + fresh; save();
-          runSession('Reading', items);
-        } }, c.todo ? 'Start reading practice' : 'Practise anyway'))),
-    h('p', { class: 'small muted' }, 'Every word here also shows up in Thai script on your grammar cards. Tap a Thai word there to see its romanization. You can turn this off in Settings.'),
+      h('div', { class: 'muted' }, 'Each part has its own review (10 new a day each), separate from your grammar cards.')),
+    h('div', { class: 'tiles' }, ...Object.keys(DECKS).map(deckBtn)),
+    h('p', { class: 'small muted' }, 'The ' + RMAP.size + ' words you can read also show up in Thai script on your grammar cards. Tap a Thai word there to see its romanization. You can turn this off in Settings.'),
+    h('h2', null, 'Charts'),
+    h('details', { class: 'lesson-words' },
+      h('summary', null, 'All consonants · names and pictures'),
+      h('p', { class: 'small muted' }, 'Tap a row to hear the name. Same-sound letters are told apart by their names (sɔ̌ɔ sʉ̌a, sɔ̌ɔ sǎalaa, sɔ̌ɔ rʉʉsǐi, sɔɔ sôo).'),
+      ...['C1', 'C2', 'B', 'A'].map((cls) => [h('h3', null, CLASS_NAME[cls] + ({ C1: ' · default mid · "yawning lemur"', C2: ' · default mid · "ketchup fish"', B: ' · default mid · "a good job"', A: ' · default rising · "ketchup fish" (rising)' })[cls]),
+        h('table', { class: 'vocab' }, h('tbody', null, byClass(cls).map(([ch, , name, nameTh, emo, pic]) =>
+          h('tr', { onclick: () => speak(nameTh) }, h('td', { class: 'thai big-letter' }, ch), h('td', null, name), h('td', null, emo + ' ' + pic)))))]).flat()),
+    h('details', { class: 'lesson-words' },
+      h('summary', null, 'Live & dead · tone rules'),
+      h('ul', { class: 'notes' },
+        h('li', null, 'Live syllable (the sound can go on and on): ends in -ng -m -n -i -o (ง ม น ย ว, and ร ล ณ ญ ฬ = n), or has no final and a long or special vowel (-า -ี -ู -อ เ- แ- โ-, and -ำ ไ- ใ- เ-า).'),
+        h('li', null, 'Dead syllable (the sound can\'t go on): ends in a -k, -p or -t sound, or has no final and a short vowel (-ิ -ึ -ุ).'),
+        h('li', null, 'Final sounds: -k ก ข ค ฆ · -p บ ป พ ฟ ภ · -t ด ต จ ช ซ ส ศ ษ ท ธ ถ ฎ ฏ ฐ ฑ ฒ · -n น ณ ร ล ฬ ญ. ฉ ผ ฝ ห อ ฮ ฌ are never finals.')),
+      h('table', { class: 'vocab tone-table' }, h('tbody', null,
+        h('tr', null, h('th', null, ''), h('th', null, 'Class A'), h('th', null, 'Class B'), h('th', null, 'Class C1/C2')),
+        h('tr', null, h('th', null, 'Live'), h('td', null, 'rising ǎ'), h('td', null, 'mid'), h('td', null, 'mid')),
+        h('tr', null, h('th', null, 'Dead'), h('td', null, 'low à'), h('td', null, 'low à'), h('td', null, 'short vowel → high á; long vowel → falling â')))),
+      h('p', { class: 'small muted' }, 'These rules are for words without a tone mark.')),
+    h('h2', null, 'Words by book unit'),
     ...READ.map((L) => h('details', { class: 'lesson-words' },
       h('summary', null, L.title + ' · ' + L.words.length + ' words'),
       h('p', { class: 'thai' }, L.letters),

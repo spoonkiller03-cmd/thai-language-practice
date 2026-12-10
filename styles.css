@@ -172,3 +172,17 @@ a.button { display: block; text-align: center; padding: 12px 14px; border: 1px s
 .readword { font-size: 3rem; }
 details.lesson-words { margin: 10px 0; }
 details.lesson-words summary { font-weight: 600; cursor: pointer; padding: 6px 0; }
+
+/* letters & tone rules (v1.6) */
+.choices.two { grid-template-columns: 1fr 1fr; }
+.choices.two button, .choices.letters button { text-align: center; }
+.choices.letters { grid-template-columns: 1fr 1fr; }
+.choices.letters button { font-family: "Noto Sans Thai", "Thonburi", "Leelawadee UI", system-ui, sans-serif; font-size: 2.4rem; padding: 10px 8px; }
+.choices.words button { font-size: 1.6rem; text-align: center; font-family: "Noto Sans Thai", "Thonburi", "Leelawadee UI", system-ui, sans-serif; }
+.ptiles { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0 14px; }
+.ptile { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 56px; padding: 6px 6px 4px; border: 1px solid var(--border); border-radius: 10px; }
+.ptile .pe { font-size: 2rem; line-height: 1.1; }
+.ptile .pc { font-size: 0.68rem; opacity: 0.7; margin-top: 2px; max-width: 72px; text-align: center; line-height: 1.15; }
+.ptile.vowel { font-size: 2rem; border-style: dashed; }
+td.big-letter { font-size: 1.8rem; width: 3rem; }
+.tone-table th, .tone-table td { text-align: center; }
