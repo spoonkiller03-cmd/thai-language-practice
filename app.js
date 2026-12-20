@@ -3,7 +3,7 @@
    Content lives in data/lessons/*.json (listed in data/index.json).
    Progress is stored on this device only (localStorage) and can be exported. */
 
-const APP_VERSION = '1.6.0';
+const APP_VERSION = '1.7.0';
 const STORE_KEY = 'thai-practice.v1';
 const DAY = 86400000;
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60]; // days, by box
@@ -14,7 +14,7 @@ let CARDS = [];
 let SONGS = [];
 let READ = [];   // reading levels (data/reading.json)
 let RCARDS = []; // Writing section cards, kept out of the grammar review
-const READ_KINDS = new Set(['rMean', 'rSound', 'rPhrase', 'lName', 'lPic', 'lClass', 'lSpell', 'tLive', 'tTone', 'tFinal']);
+const READ_KINDS = new Set(['rMean', 'rSound', 'rPhrase', 'lName', 'lPic', 'lClass', 'lSpell', 'tLive', 'tTone', 'tFinal', 'vSound', 'vClosed', 'vRule', 'vWord']);
 let LETTERS = []; // [letter, class, name rom, name Thai, emoji, picture meaning]
 let LMAP = new Map();
 let RMAP = new Map(); // romanized word -> Thai, for words Val can read
@@ -64,7 +64,12 @@ function mix(text, tappable = true) {
   if (text == null) return text;
   text = String(text);
   if (!S.settings.mixScript || !RMAP.size) return text;
-  const parts = text.normalize('NFC').split(/([\p{L}\p{M}]+)/u);
+  text = text.normalize('NFC');
+  if (KEEP_RE) {
+    const chunks = text.split(KEEP_RE);
+    if (chunks.length > 1) return chunks.map((c, i) => (i % 2 ? c : mix(c.replace(KEEP_RE, ''), tappable))).flat();
+  }
+  const parts = text.split(/([\p{L}\p{M}]+)/u);
   if (!parts.some((w, i) => i % 2 && RMAP.has(w.toLowerCase()))) return text;
   return parts.map((w, i) => {
     const m = i % 2 ? RMAP.get(w.toLowerCase()) : null;
@@ -144,22 +149,39 @@ function buildReading() {
   // letters: name, picture and class of every consonant, in book order (common ones first)
   LMAP = new Map(LETTERS.map((l) => [l[0], l]));
   const spell = (READ_EXTRA.spell || []).map(([th, r, en]) => ({ id: 'ls:' + th, kind: 'lSpell', deck: 'letters', lesson: 'spell', th, r, en }));
-  LETTERS.forEach(([ch, cls, name, nameTh, emo, pic], i) => {
+  // new letter cards come hardest first: the less common letters, then class A, C2, B, and C1 last (Val knows those)
+  const rank = (l, i) => (i >= 28 ? 0 : { A: 1, C2: 2, B: 3, C1: 4 }[l[1]]) * 100 + i;
+  LETTERS.map((l, i) => [rank(l, i), l]).sort((a, b) => a[0] - b[0]).forEach(([, [ch, cls, name, nameTh, emo, pic]], i) => {
     const base = { deck: 'letters', lesson: cls, ch, cls, name, nameTh, emo, pic };
-    RCARDS.push({ id: 'ln:' + ch, kind: 'lName', ...base }, { id: 'lp:' + ch, kind: 'lPic', ...base }, { id: 'lc:' + ch, kind: 'lClass', ...base });
-    if (i === 27) RCARDS.push(...spell.splice(0, 15)); // after the 28 common letters: worksheet words
+    RCARDS.push({ id: 'lp:' + ch, kind: 'lPic', ...base }, { id: 'ln:' + ch, kind: 'lName', ...base }, { id: 'lc:' + ch, kind: 'lClass', ...base });
+    if (i % 3 === 2) RCARDS.push(...spell.splice(0, 2)); // a couple of picture-spelling words every few letters
   });
   RCARDS.push(...spell);
+  // vowels: shape -> sound, closed shape -> sound, which form with/without a final, which vowel is in a word
+  VOWELS = READ_EXTRA.vowels || [];
+  VMAP = new Map(VOWELS.map((v) => [v[0], v]));
+  for (const [id, snd, len, open, closed, exO, exC] of VOWELS) {
+    const base = { deck: 'vowels', lesson: len, vid: id, snd, len, open, closed, exO, exC };
+    RCARDS.push({ id: 'vs:' + id, kind: 'vSound', ...base });
+    if (closed && closed !== open + '◌') {
+      RCARDS.push({ id: 'vk:' + id, kind: 'vClosed', ...base }, { id: 'vr:' + id, kind: 'vRule', ...base });
+    }
+  }
+  for (const [th, r, en, vid] of READ_EXTRA.vwords || []) RCARDS.push({ id: 'vw:' + th, kind: 'vWord', deck: 'vowels', lesson: vid, th, r, en, vid });
   // tone rules: live/dead, final sound, tone
   for (const [th, r, en, fin, v] of READ_EXTRA.tones || []) {
     const t = toneRule(th, fin, v);
     if (!t) continue;
     const base = { deck: 'tones', lesson: t.cls, th, r, en, fin, v, ...t };
-    RCARDS.push({ id: 'tl:' + th, kind: 'tLive', ...base }, { id: 'tt:' + th, kind: 'tTone', ...base });
-    if (fin) RCARDS.push({ id: 'tf:' + th, kind: 'tFinal', ...base });
+    if (!t.mark) RCARDS.push({ id: 'tl:' + th, kind: 'tLive', ...base });
+    RCARDS.push({ id: 'tt:' + th, kind: 'tTone', ...base });
+    if (fin && fin !== '-') RCARDS.push({ id: 'tf:' + th, kind: 'tFinal', ...base });
   }
+  const keep = (READ_EXTRA.keepRoman || []).map((k) => k.normalize('NFC').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  KEEP_RE = keep.length ? new RegExp('(' + keep.join('|') + ')', 'iu') : null;
 }
-let READ_EXTRA = {};
+let READ_EXTRA = {}, VOWELS = [], VMAP = new Map(), KEEP_RE = null;
+const vLabel = (v) => '-' + v[1] + (v[2] === 'S' ? ' (short)' : v[2] === 'L' ? ' (long)' : '') + (v[0] === 'ai2' ? ' · ใ' : v[0] === 'ai' ? ' · ไ' : '');
 const CLASS_NAME = { C1: 'Class C1', C2: 'Class C2', B: 'Class B', A: 'Class A' };
 const FINAL_NAME = { k: '-k', t: '-t', p: '-p', n: '-n', ng: '-ng', m: '-m', i: '-i (ย)', o: '-o/-u (ว)' };
 const TONES = ['mid', 'low (à)', 'falling (â)', 'high (á)', 'rising (ǎ)'];
@@ -177,6 +199,12 @@ function toneRule(th, fin, v) {
   const ch = [...th].find((c) => LMAP.has(c));
   if (!ch) return null;
   const cls = LMAP.get(ch)[1];
+  const mark = th.includes('\u0e48') ? 'èek' : th.includes('\u0e49') ? 'too' : '';
+  if (mark) {
+    const C = cls.startsWith('C');
+    const tone = mark === 'èek' ? (C ? 2 : 1) : (C ? 3 : 2);
+    return { cls, ch0: ch, mark, tone, explain: 'Tone mark ' + (mark === 'èek' ? 'ไม้เอก ( ่ )' : 'ไม้โท ( ้ )') + ': no need to check live or dead. ' + ch + ' is ' + CLASS_NAME[cls] + ' + mái ' + mark + ' → ' + TONES[tone].split(' ')[0] + '.' };
+  }
   const dead = ['k', 't', 'p'].includes(fin) || (!fin && v === 'S');
   let tone;
   if (cls === 'A') tone = dead ? 1 : 4;
@@ -503,12 +531,36 @@ function mcCard(item, done) {
       .concat(shuffle(RCARDS.filter((c) => c.kind === 'lSpell' && c.th !== item.th).map((c) => c.th)));
     options = choices(item.th, variants.concat(others)); correct = item.th; boxClass = ' words';
     prompt = [h('div', { class: 'ptiles' }, tiles)];
+  } else if (item.kind === 'vSound' || item.kind === 'vClosed') {
+    const closed = item.kind === 'vClosed';
+    kindLabel = closed ? 'Vowel with a final consonant · which sound?' : 'Vowel · which sound?';
+    const v = VMAP.get(item.vid);
+    const pool = shuffle(VOWELS.filter((x) => x[0] !== v[0] && x[1] !== v[1])).sort((a, b) => (a[2] === v[2] ? -1 : 0) - (b[2] === v[2] ? -1 : 0));
+    options = choices(vLabel(v), pool.map(vLabel)); correct = vLabel(v);
+    prompt = [h('div', { class: 'prompt huge thai readword vowelbig' }, closed ? item.closed : item.open)];
+    revealItem = { kind: item.kind, r: vLabel(v), th: closed ? item.exC : (item.exO || item.exC), en: 'Without a final: ' + item.open + (item.closed ? ' · with a final: ' + item.closed : '') + ' · e.g. ' + [item.exO, item.exC].filter(Boolean).join(', ') };
+  } else if (item.kind === 'vRule') {
+    kindLabel = 'How is it written?';
+    const withFinal = true;
+    const twoForm = VOWELS.filter((x) => x[4] && x[4] !== x[3] + '◌');
+    const others = shuffle(twoForm.filter((x) => x[0] !== item.vid)).flatMap((x) => [x[4], x[3]]);
+    options = choices(item.closed, [item.open + '◌'].concat(others)); correct = item.closed; boxClass = ' letters';
+    prompt = [h('div', { class: 'prompt' }, 'The vowel -' + item.snd + ' WITH a final consonant (dtua sagòt)'), h('div', { class: 'hint' }, 'Without a final it is ' + item.open + ' (' + item.exO + ')')];
+    revealItem = { kind: item.kind, r: item.closed, th: item.exC, en: 'e.g. ' + item.exC + ' · without a final: ' + item.open + ' ' + item.exO };
+    void withFinal;
+  } else if (item.kind === 'vWord') {
+    kindLabel = 'Which vowel is in this word?';
+    const v = VMAP.get(item.vid);
+    const pool = shuffle(VOWELS.filter((x) => x[1] !== v[1]));
+    options = choices(vLabel(v), pool.map(vLabel)); correct = vLabel(v);
+    prompt = [h('div', { class: 'prompt huge thai readword' }, item.th)];
+    revealItem = { kind: item.kind, r: item.r, th: item.th, en: item.en + ' · vowel ' + v[3] + (v[4] && v[4] !== v[3] + '◌' ? ' / ' + v[4] : '') };
   } else if (item.kind === 'tLive') {
     kindLabel = 'Live or dead syllable?';
     options = ['Live', 'Dead']; correct = item.dead ? 'Dead' : 'Live'; fixed = true;
     prompt = [h('div', { class: 'prompt huge thai readword' }, item.th)];
   } else if (item.kind === 'tTone') {
-    kindLabel = 'Which tone? (no tone mark)';
+    kindLabel = item.mark ? 'Which tone? (tone mark)' : 'Which tone? (no tone mark)';
     options = TONES; correct = TONES[item.tone]; fixed = true;
     prompt = [h('div', { class: 'prompt huge thai readword' }, item.th)];
   } else if (item.kind === 'tFinal') {
@@ -774,7 +826,8 @@ const READ_NEW_PER_DAY = 10; // per deck, and never counted with the grammar car
 const DECKS = {
   words: { title: 'Reading words', ico: '📖', sub: 'Read words you know · meaning and sound' },
   letters: { title: 'Letters', ico: '🔤', sub: 'Letter names, pictures, classes, picture spelling' },
-  tones: { title: 'Tone rules', ico: '🎚️', sub: 'Live or dead, final sound, which tone' },
+  vowels: { title: 'Vowels', ico: '🅰️', sub: 'Vowel shapes and sounds, with or without a final consonant' },
+  tones: { title: 'Tone rules', ico: '🎚️', sub: 'Live or dead, final sound, tone marks, which tone' },
 };
 function readNewUsed(deck) {
   if (!S.readNewD) S.readNewD = {};
@@ -820,6 +873,8 @@ function writingScreen() {
       h('div', { class: 'big' }, c.todo ? c.todo + ' to practise' : 'All caught up'),
       h('div', { class: 'muted' }, 'Each part has its own review (10 new a day each), separate from your grammar cards.')),
     h('div', { class: 'tiles' }, ...Object.keys(DECKS).map(deckBtn)),
+    h('div', { class: 'stack', style: 'margin-top:8px' },
+      h('button', { onclick: () => runSession('All letters', shuffle(LETTERS.map((l) => RCARDS.find((c) => c.id === (Math.random() < 0.5 ? 'lp:' : 'ln:') + l[0])))) }, '🔤 Practise all 42 letters now (picture ↔ letter ↔ name)')),
     h('p', { class: 'small muted' }, 'The ' + RMAP.size + ' words you can read also show up in Thai script on your grammar cards. Tap a Thai word there to see its romanization. You can turn this off in Settings.'),
     h('h2', null, 'Charts'),
     h('details', { class: 'lesson-words' },
@@ -828,6 +883,12 @@ function writingScreen() {
       ...['C1', 'C2', 'B', 'A'].map((cls) => [h('h3', null, CLASS_NAME[cls] + ({ C1: ' · default mid · "yawning lemur"', C2: ' · default mid · "ketchup fish"', B: ' · default mid · "a good job"', A: ' · default rising · "ketchup fish" (rising)' })[cls]),
         h('table', { class: 'vocab' }, h('tbody', null, byClass(cls).map(([ch, , name, nameTh, emo, pic]) =>
           h('tr', { onclick: () => speak(nameTh) }, h('td', { class: 'thai big-letter' }, ch), h('td', null, name), h('td', null, emo + ' ' + pic)))))]).flat()),
+    h('details', { class: 'lesson-words' },
+      h('summary', null, 'Vowels · with and without a final consonant'),
+      h('p', { class: 'small muted' }, '◌ = a consonant. Tap a row to hear the examples.'),
+      h('table', { class: 'vocab' }, h('tbody', null,
+        h('tr', null, h('th', null, 'Sound'), h('th', null, 'No final'), h('th', null, 'With a final'), h('th', null, 'e.g.')),
+        VOWELS.map((v) => h('tr', { onclick: () => speak([v[5], v[6]].filter(Boolean).join(' ')) }, h('td', null, vLabel(v)), h('td', { class: 'thai' }, v[3]), h('td', { class: 'thai' }, v[4] || '—'), h('td', { class: 'thai' }, [v[5], v[6]].filter(Boolean).join(' · '))))))),
     h('details', { class: 'lesson-words' },
       h('summary', null, 'Live & dead · tone rules'),
       h('ul', { class: 'notes' },
@@ -838,7 +899,12 @@ function writingScreen() {
         h('tr', null, h('th', null, ''), h('th', null, 'Class A'), h('th', null, 'Class B'), h('th', null, 'Class C1/C2')),
         h('tr', null, h('th', null, 'Live'), h('td', null, 'rising ǎ'), h('td', null, 'mid'), h('td', null, 'mid')),
         h('tr', null, h('th', null, 'Dead'), h('td', null, 'low à'), h('td', null, 'low à'), h('td', null, 'short vowel → high á; long vowel → falling â')))),
-      h('p', { class: 'small muted' }, 'These rules are for words without a tone mark.')),
+      h('p', { class: 'small muted' }, 'These rules are for words without a tone mark.'),
+      h('table', { class: 'vocab tone-table' }, h('tbody', null,
+        h('tr', null, h('th', null, 'Tone mark'), h('th', null, 'Class A'), h('th', null, 'Class B'), h('th', null, 'Class C1/C2')),
+        h('tr', null, h('th', null, 'ไม้เอก ( ่ )'), h('td', null, 'low à'), h('td', null, 'low à'), h('td', null, 'falling â')),
+        h('tr', null, h('th', null, 'ไม้โท ( ้ )'), h('td', null, 'falling â'), h('td', null, 'falling â'), h('td', null, 'high á')))),
+      h('p', { class: 'small muted' }, 'With a tone mark you don\'t need to check live or dead.')),
     h('h2', null, 'Words by book unit'),
     ...READ.map((L) => h('details', { class: 'lesson-words' },
       h('summary', null, L.title + ' · ' + L.words.length + ' words'),

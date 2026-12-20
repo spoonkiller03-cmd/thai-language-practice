@@ -186,3 +186,4 @@ details.lesson-words summary { font-weight: 600; cursor: pointer; padding: 6px 0
 .ptile.vowel { font-size: 2rem; border-style: dashed; }
 td.big-letter { font-size: 1.8rem; width: 3rem; }
 .tone-table th, .tone-table td { text-align: center; }
+.prompt.vowelbig { font-size: 4.5rem; line-height: 1.3; }

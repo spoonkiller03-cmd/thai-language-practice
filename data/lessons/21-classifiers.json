@@ -30,7 +30,7 @@
     ["tiiwii", "ทีวี", "TV", "📺", "krʉ̂ang", "เครื่อง"],
     ["glɔ̂ng tàai rûup", "กล้องถ่ายรูป", "camera", "📷", "krʉ̂ang", "เครื่อง"],
     ["rɔɔngtáao", "รองเท้า", "pair of shoes", "👟", "kûu", "คู่"],
-    ["dtàkiap", "ตะเกียบ", "pair of chopsticks", "🥢", "kûu", "คู่"],
+    ["dtàgìap", "ตะเกียบ", "pair of chopsticks", "🥢", "kûu", "คู่"],
     ["bpàakgaa", "ปากกา", "pen", "🖊️", "an", "อัน"],
     ["kúkgîi", "คุกกี้", "cookie", "🍪", "an", "อัน"],
     ["rót", "รถ", "car", "🚗", "kan", "คัน"],
@@ -85,7 +85,7 @@
     ["tiiwii", "ทีวี", "TV"],
     ["glɔ̂ng tàai rûup", "กล้องถ่ายรูป", "camera"],
     ["rɔɔngtáao", "รองเท้า", "pair of shoes"],
-    ["dtàkiap", "ตะเกียบ", "pair of chopsticks"],
+    ["dtàgìap", "ตะเกียบ", "pair of chopsticks"],
     ["bpàakgaa", "ปากกา", "pen"],
     ["kúkgîi", "คุกกี้", "cookie"],
     ["rót", "รถ", "car"],
@@ -138,8 +138,8 @@
     ["mɛɛo [túk] dtua rák káo", "แมวทุกตัวรักเขา", "All the cats love him."],
     ["baang [kon] mâi chɔ̂ɔp gin pèt", "บางคนไม่ชอบกินเผ็ด", "Some people don't like spicy food."],
     ["kun yàak dâai gaafɛɛ gìi [gɛ̂ɛo]?", "คุณอยากได้กาแฟกี่แก้ว", "How many coffees do you want?"],
-    ["kɔ̌ɔ chɔ́ɔn 1 [kan] gàp sɔ̂ɔm 1 kan nɔ̀i kâ", "ขอช้อน 1 คันกับส้อม 1 คันหน่อยค่ะ", "Can I have a spoon and a fork, please?"],
-    ["dtàkiap 2 [kûu] kâ", "ตะเกียบ 2 คู่ค่ะ", "Two pairs of chopsticks, please."],
+    ["kɔ̌ɔ chɔ́ɔn 1 [kan] gàp sɔ̂m 1 kan nɔ̀i kâ", "ขอช้อน 1 คันกับส้อม 1 คันหน่อยค่ะ", "Can I have a spoon and a fork, please?"],
+    ["dtàgìap 2 [kûu] kâ", "ตะเกียบ 2 คู่ค่ะ", "Two pairs of chopsticks, please."],
     ["dʉ̀ʉm bia 2 [kùat] lɛ́ɛo", "ดื่มเบียร์ 2 ขวดแล้ว", "I've already had 2 bottles of beer."]
   ],
   "qa": [
